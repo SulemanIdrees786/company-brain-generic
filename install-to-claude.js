@@ -103,7 +103,7 @@ for (const f of fs.readdirSync(promptsSrc).filter(x => x.endsWith('.md'))) {
 
 console.log('\n=== Company Brain installed ===');
 console.log(`Brain: ${BRAIN_DIR}`);
-console.log('Not installed (copy by hand if wanted): library/config (global CLAUDE.md, settings.json), library/skills-claude-ai.');
+console.log('Not installed (copy by hand if wanted): library/config (global CLAUDE.md, settings.json).');
 // 4. Optional: Codex and Antigravity read the same skill folders (SKILL.md + references).
 const skillTargets = [];
 if (WANT_CODEX) skillTargets.push(path.join(os.homedir(), '.codex', 'skills'));

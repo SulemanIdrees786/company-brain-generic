@@ -1,43 +1,26 @@
 ---
 name: debugging-assistant
-description: Systematically debug errors, crashes, and wrong behavior. Use this skill whenever the user shares an error message, stack trace, log output, screenshot of an error, or says "this is not working", "getting an error", "bug", "crash", "why is this happening", or describes expected vs actual behavior — even if they only paste a stack trace with no question. Also use it when a test suddenly fails or an API returns unexpected results.
+description: Work out why code fails from an error message, stack trace, log output or a description of wrong behaviour. Use when the owner shares an error, a crash, a log excerpt, a screenshot of an error, or says something is not working.
+metadata:
+  author: <your-name>
+  owner: <your-name>
+  scope: shared
 ---
 
-# Debugging Assistant
+# Debugging assistant
 
-Debug like a methodical senior engineer: form hypotheses from evidence, rank them by confidence, verify before fixing. Never guess-and-pray.
+Start from the exact error text. Rank causes. Give one check per cause.
 
-## Step 1 — Gather the evidence
+## Steps
 
-Collect whatever the user provided and read ALL of it:
+1. **Read the error exactly.** Note the error type, the message, the file and line in the stack trace that belongs to our code (skip library frames at first).
+2. **List 2 to 4 likely causes,** most likely first. For each, say what would confirm it.
+3. **Give one check per cause:** a command to run, a value to log, or a line to read. Prefer checks that do not change anything.
+4. **Ask for what is missing:** the input that triggered it, the version, the environment. Ask only for what a check needs.
+5. **When the cause is confirmed,** propose the smallest fix and the test that proves it.
 
-- **Logs** — timestamps, error levels, the last lines before failure.
-- **Stack traces** — identify the exact failing line and the call chain; distinguish the root frame from framework noise.
-- **Code** — the function(s) involved (read uploaded files from `/mnt/user-data/uploads/`).
-- **Expected behavior** vs **actual behavior**.
+## Rules
 
-If any of these is missing AND needed, ask for it in one concise message listing exactly what to share (e.g., "paste the full stack trace and the `save_order()` function"). Don't ask if you can already diagnose.
-
-## Step 2 — Root cause hypotheses
-
-Produce a ranked list (max 3–4):
-
-| # | Hypothesis | Confidence | Evidence for it |
-|---|-----------|------------|-----------------|
-| 1 | ... | High / Medium / Low | quote the log line / code line |
-
-Rules:
-- Confidence must be justified by evidence, not vibes. If confidence is low across the board, say so honestly.
-- Consider the boring causes first: null/None values, wrong types, off-by-one, timezone/encoding, stale cache, wrong environment/config, race conditions, version mismatch.
-- If the snippet references code you can't see, mark the hypothesis as "needs verification" rather than asserting it.
-
-## Step 3 — Debugging steps
-
-Give a numbered, do-this-then-that plan the developer can follow to confirm the top hypothesis: exact log lines to add, values to print, breakpoints to set, curl/SQL commands to run, or a minimal reproduction script. If the code is runnable here, reproduce and verify the bug in the container yourself instead of asking the user to.
-
-## Step 4 — Fix recommendation
-
-- Show the exact corrected code (minimal diff, not a rewrite).
-- Explain in 2–3 sentences WHY it fixes the root cause — the developer should learn from it.
-- Recommend one regression test that would have caught this bug (offer to write it with the `unit-test-writer` skill).
-- **ISO 27001**: if the bug or the fix touches security (auth, input validation, data exposure, secrets, sensitive data in the shared logs), flag it explicitly. Also warn the user if the logs/stack trace they pasted contain real credentials, tokens, or personal data — they should rotate/redact them.
+- Do not guess a fix before a cause is confirmed.
+- Say which lines of the output you relied on.
+- If three checks fail to separate the causes, say so and ask the owner for more information.

@@ -15,6 +15,13 @@ Copy, replace the <placeholders>, paste. Full text of the prompt library (P1–P
 | `P8` | Optimise or simplify slow code | optimize-simplify |
 | `P9` | Review changes before PR | pre-pr-review |
 | `P10` | Choose the cheapest reliable agents and models | reliable-routing (watch in `/agent-monitor`) |
+| `P11` | Legacy Requirements Recovery | legacy-requirements-recovery |
+| `P12` | New Project Kickoff | new-project-kickoff |
+| `P13` | DevOps Release Check | devops-release-check |
+| `P14` | Forward Deployed Engineering Visit | forward-deployed-engineer |
+| `P15` | First-Principles Challenge | first-principles-challenge |
+| `P16` | Codebase Walkthrough for a New Developer | codebase-walkthrough |
+| `P17` | SDLC Stage Check | sdlc-stage-check |
 | `S1` | Full lifecycle for a large feature | senior-engineer |
 
 ## 1. Context and discovery
