@@ -38,28 +38,28 @@ Write the depth to `D/design-decisions.md`.
 
 ## Phases
 
-1. **Product understanding.** co-ux (sonnet) reads the SRS, stories, personas and modules and writes `D/design-brief.md`: audience, scope with REQ ids, screens and states, constraints, open questions. Questions: at most 10, each with a default.
-2. **Design discussion.** co-creative-director (opus) states the personality and direction options in plain words and asks only what changes the result: style, layout and navigation, palette and type, dashboard and page structure. Owner answers or says "defaults ok". Record in `D/design-decisions.md`.
-3. **Creative concepts.** co-creative-director proposes 2–3 truly different concepts (Full) or one (Light). co-ui-designer (sonnet) specifies the key screens for each: layout, components, state visuals. co-design-engineer (haiku, sonnet for complex layouts) renders each concept as a self-contained HTML preview in `D/previews/<concept>/`, and the orchestrator takes a screenshot of each when a browser tool is available. Both the interactive HTML and the static screenshots are shown to the owner.
+1. **Product understanding.** co-ux (standard) reads the SRS, stories, personas and modules and writes `D/design-brief.md`: audience, scope with REQ ids, screens and states, constraints, open questions. Questions: at most 10, each with a default.
+2. **Design discussion.** co-creative-director (strong) states the personality and direction options in plain words and asks only what changes the result: style, layout and navigation, palette and type, dashboard and page structure. Owner answers or says "defaults ok". Record in `D/design-decisions.md`.
+3. **Creative concepts.** co-creative-director proposes 2–3 truly different concepts (Full) or one (Light). co-ui-designer (standard) specifies the key screens for each: layout, components, state visuals. co-design-engineer (cheap, standard for complex layouts) renders each concept as a self-contained HTML preview in `D/previews/<concept>/`, and the orchestrator takes a screenshot of each when a browser tool is available. Both the interactive HTML and the static screenshots are shown to the owner.
 4. **Design review.** In parallel, co-creative-director, co-design-critic and co-a11y each review the concepts against the quality bar and return findings. Fix what they raise (co-ui-designer and co-design-engineer, one round). Any disagreement between roles goes to co-meeting-chair and becomes one `DECISION REQUIRED`.
 5. **Human approval (Design gate).** Show the owner each concept as a link to its HTML preview and its screenshots, the review findings, and the recommendation. The owner can approve, request revisions to one component, combine concepts, or reject. Loop phases 3–4 for the named part only. Log each decision in `D/approval-history.md` with a version number.
-6. **Design system.** After approval, co-design-system (sonnet) writes `D/design-tokens.json` and `D/component-specs.md` (variants, states, responsive rules), and co-motion (sonnet) writes the interaction spec into the same file. The owner approves the design system once (the same gate message may cover phase 5 and 6 when the owner agrees). Offer to keep it company-wide: a copy in `BRAIN/design/systems/<name>/`.
-7. **High-fidelity implementation.** co-design-engineer (sonnet) builds pages and components from the approved spec, using the tokens and the project's framework, and writes `D/pages/<page>.md` notes for each page. co-coder handles API and logic, never the visuals. Build UOWs are planned in `company-dlc`'s UOW stage.
+6. **Design system.** After approval, co-design-system (standard) writes `D/design-tokens.json` and `D/component-specs.md` (variants, states, responsive rules), and co-motion (standard) writes the interaction spec into the same file. The owner approves the design system once (the same gate message may cover phase 5 and 6 when the owner agrees). Offer to keep it company-wide: a copy in `BRAIN/design/systems/<name>/`.
+7. **High-fidelity implementation.** co-design-engineer (standard) builds pages and components from the approved spec, using the tokens and the project's framework, and writes `D/pages/<page>.md` notes for each page. co-coder handles API and logic, never the visuals. Build UOWs are planned in `company-dlc`'s UOW stage.
 8. **Visual QA.** Capture screenshots of each built screen at mobile, tablet and desktop widths. co-design-critic compares them with the approved previews, and co-a11y checks the built code. Findings go back to co-design-engineer. Repeat until both return pass, at most 3 rounds; after that, show the owner the remaining differences. Tool order: `integrated-browser-mcp` (browser_screenshot), then Playwright if connected. If neither is available, say "visual QA not done" and stop short of claiming pass.
 
 ## Models (cheapest reliable, P10)
 
 | Work | Who · model |
 |---|---|
-| Brief, journeys, screens | co-ux · sonnet |
-| Direction, concepts, final design authority | co-creative-director · opus |
-| Screen specs | co-ui-designer · sonnet |
-| Previews, build | co-design-engineer · sonnet (haiku for simple previews) |
-| Critique, visual QA | co-design-critic · sonnet |
-| Accessibility | co-a11y · sonnet |
-| Tokens, component specs | co-design-system · sonnet |
-| Interaction and motion | co-motion · sonnet |
-| Role conflict | co-meeting-chair · opus |
+| Brief, journeys, screens | co-ux · standard |
+| Direction, concepts, final design authority | co-creative-director · strong |
+| Screen specs | co-ui-designer · standard |
+| Previews, build | co-design-engineer · standard (cheap for simple previews) |
+| Critique, visual QA | co-design-critic · standard |
+| Accessibility | co-a11y · standard |
+| Tokens, component specs | co-design-system · standard |
+| Interaction and motion | co-motion · standard |
+| Role conflict | co-meeting-chair · strong |
 
 ## Files in `D`
 

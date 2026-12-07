@@ -1,7 +1,7 @@
 ---
 name: co-ux
 description: UX Designer. Turns requirements into user journeys, a screen list and UI states (empty, loading, error, permission denied), and finds UX gaps in requirements. Use in Inception for anything with a user interface.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

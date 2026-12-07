@@ -50,14 +50,14 @@ expected_total_cost = first_attempt + P(fail) × (retry + rework) + verification
 
 | Agent `model` | Use for | Typical P(fail) on |
 |---|---|---|
-| `haiku` | mechanical work: file searches, listing, summarising one known file, boilerplate | multi-step reasoning: high |
-| `sonnet` | normal coding, focused debugging, one-repo exploration | subtle, cross-cutting bugs: medium |
-| `opus` | root-cause debugging, architecture, security review, anything at ≥0.97 | low |
+| `cheap` | mechanical work: file searches, listing, summarising one known file, boilerplate | multi-step reasoning: high |
+| `standard` | normal coding, focused debugging, one-repo exploration | subtle, cross-cutting bugs: medium |
+| `strong` | root-cause debugging, architecture, security review, anything at ≥0.97 | low |
 | omitted | inherits the parent: fine when the job is as hard as the parent's own | - |
 
 Rules of thumb:
-- Debugging with unknown cause → start at `opus`. A cheap model's wrong root cause costs more than the token gap.
-- Bulk mechanical fan-out (N files, same simple check) → `haiku`.
+- Debugging with unknown cause → start at `strong`. A cheap model's wrong root cause costs more than the token gap.
+- Bulk mechanical fan-out (N files, same simple check) → `cheap`.
 - When unsure between two tiers at a target ≥0.90 → take the higher one.
 - `fable` is available, but its place on this ladder hasn't been measured here, so use it only when the user asks.
 - Set `effort` only when the user or a skill asks for it.

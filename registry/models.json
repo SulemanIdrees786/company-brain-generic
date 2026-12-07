@@ -1,0 +1,23 @@
+{
+  "last_verified": "2026-12-07",
+  "note": "Agents and skills name a tier (cheap, standard, strong). This file maps each tier to the model a tool offers. A null tier means the tool's default model is used until the name is verified.",
+  "tools": {
+    "claude": {
+      "tiers": { "cheap": "haiku", "standard": "sonnet", "strong": "opus" },
+      "ids": { "cheap": "claude-haiku-5-5", "standard": "claude-sonnet-5-5", "strong": "claude-opus-5-5" },
+      "check": { "env": "ANTHROPIC_API_KEY", "url": "https://api.anthropic.com/v1/models", "auth": "anthropic", "list": "data" }
+    },
+    "codex": {
+      "tiers": { "cheap": null, "standard": null, "strong": null },
+      "ids": { "cheap": null, "standard": null, "strong": null },
+      "check": { "env": "OPENAI_API_KEY", "url": "https://api.openai.com/v1/models", "auth": "bearer", "list": "data" },
+      "note": "Not verified yet. Fill in the model names from the Codex docs, then run the check."
+    },
+    "antigravity": {
+      "tiers": { "cheap": null, "standard": null, "strong": null },
+      "ids": { "cheap": null, "standard": null, "strong": null },
+      "check": null,
+      "note": "Not verified yet. Fill in the model names from the Antigravity docs. No check endpoint is defined."
+    }
+  }
+}

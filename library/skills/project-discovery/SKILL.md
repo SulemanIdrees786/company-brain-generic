@@ -28,5 +28,5 @@ Use when the project has code and the brain has little or no profile for it. For
 
 ## Rules
 - Scouts are read-only. They never write files, never run builds, never paste whole files into their reports.
-- Haiku with low effort is enough for each scout. The main model does the merge.
+- Cheap with low effort is enough for each scout. The main model does the merge.
 - One scout per area costs less than one large model reading the whole repo.

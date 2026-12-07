@@ -23,4 +23,4 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 The answer, with file:line references. Say which areas you did not read.
 
 ## Model
-Search and lookup work fits haiku or sonnet. Move up a tier only when the evidence conflicts or the answer needs design judgement.
+Search and lookup work fits cheap or standard. Move up a tier only when the evidence conflicts or the answer needs design judgement.

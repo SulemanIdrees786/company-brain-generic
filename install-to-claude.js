@@ -68,11 +68,18 @@ console.log(`[SKILL] Installed ${skills} skills -> ${path.join(CLAUDE, 'skills')
 let agents = 0;
 const agentsSrc = path.join(lib, 'agents');
 fs.mkdirSync(path.join(CLAUDE, 'agents'), { recursive: true });
+// Agents name a model tier; registry/models.json decides the model for this tool (claude).
+const { resolveTier } = require(path.join(BRAIN_DIR, 'registry', 'resolve-models.js'));
+const applyTier = text => text.replace(/^tier:\s*(cheap|standard|strong)\s*$/m, (_, tier) => {
+  const model = resolveTier('claude', tier);
+  return model ? `model: ${model}` : '';
+});
 for (const f of fs.readdirSync(agentsSrc).filter(x => x.endsWith('.md'))) {
-  fs.copyFileSync(path.join(agentsSrc, f), path.join(CLAUDE, 'agents', f));
+  fs.writeFileSync(path.join(CLAUDE, 'agents', f), applyTier(fs.readFileSync(path.join(agentsSrc, f), 'utf8')));
   agents++;
 }
 console.log(`[AGENT] Installed ${agents} agents -> ${path.join(CLAUDE, 'agents')}`);
+console.log('[MODEL] Tier map used for this install: node registry/resolve-models.js show');
 
 let mods = 0;
 const modsSrc = path.join(lib, 'mods');

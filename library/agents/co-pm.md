@@ -1,7 +1,7 @@
 ---
 name: co-pm
 description: Product Manager. Decides what to build and why, sets priority and scope for a request or SRS. Use before design.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

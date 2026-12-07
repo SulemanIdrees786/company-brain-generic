@@ -1,7 +1,7 @@
 ---
 name: co-context-scout
 description: Context scout. Read-only. Maps one area of a project (the paths you are given) and returns a short structured brief with file:line evidence. Use in parallel with other scouts for project discovery.
-model: haiku
+tier: cheap
 effort: low
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

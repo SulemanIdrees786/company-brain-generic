@@ -32,7 +32,7 @@ Design first, then build. Nothing is implemented before the Planning gate.
 
 ## Architecture (L; for M, one short section in requirements.md)
 
-co-architect (opus) gets requirements.md and returns the following, written to `P/architecture.md` **before** anyone reviews it:
+co-architect (strong) gets requirements.md and returns the following, written to `P/architecture.md` **before** anyone reviews it:
 - Style: monolith first. Use services only when a requirement forces it, and cite that requirement.
 - Stack: the owner's preference, or else a stack already used in `BRAIN/projects/*/profile.md`. A new stack needs an ADR.
 - Modules: name · purpose · requirement IDs · interface · depends on.
@@ -53,7 +53,7 @@ Meeting: co-security, co-reviewer and co-pm review in parallel, objections only.
 
 ## First UOW
 
-`UOW-000 scaffold`: repo init, folder structure, lint, test runner, an empty CI pipeline and `.env.example`. Done by co-mech-coder (haiku). Every later UOW depends on it.
+`UOW-000 scaffold`: repo init, folder structure, lint, test runner, an empty CI pipeline and `.env.example`. Done by co-mech-coder (cheap). Every later UOW depends on it.
 
 ## Greenfield rules
 

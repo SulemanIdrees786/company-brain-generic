@@ -1,7 +1,7 @@
 ---
 name: co-failure-analyst
 description: QA Failure Analyst. Explains why tests fail or a bug happens and proposes the fix. Use when tests fail or a bug is reported.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob, Bash
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

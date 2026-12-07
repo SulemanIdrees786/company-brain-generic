@@ -1,7 +1,7 @@
 ---
 name: co-design-critic
 description: Design Critic / Visual QA. Critically reviews concepts, previews and built screens for weak layout, poor hierarchy, inconsistency and generic AI-looking design, and compares the build with the approved design. Use in the design studio (company-design) at concept review and visual QA.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

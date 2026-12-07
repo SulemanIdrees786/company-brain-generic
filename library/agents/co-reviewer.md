@@ -1,7 +1,7 @@
 ---
 name: co-reviewer
 description: Code Reviewer. Reviews a diff before merge for correctness, simplicity and consistency with the codebase. Use after implementation.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob, Bash
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

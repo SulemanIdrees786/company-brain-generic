@@ -33,7 +33,7 @@ Record each answer: update the requirement row to `ok`, add the decision as an A
 
 ## Stage 3: Design modules (L1)
 
-1. **co-architect** (opus) gets requirements.md + repo path (if code exists) and returns: modules (name, purpose, requirement ids covered, interface, depends on), data model, build order, and per-module tasks with role + model.
+1. **co-architect** (strong) gets requirements.md + repo path (if code exists) and returns: modules (name, purpose, requirement ids covered, interface, depends on), data model, build order, and per-module tasks with role + model.
 2. **Meeting**: co-security, co-reviewer and co-pm review the design in parallel (objections only). Conflicts → co-meeting-chair → DECISION REQUIRED → owner.
 3. Write `BRAIN/projects/<project>/modules.md` and `architecture.md` (the data model / ERD goes in that file before the meeting, so reviewers get a path). Coverage check, literal per ID (ranges like "R1–R12" hide a missing one):
    `node ~/.claude/skills/company-dlc/scripts/trace-check.js <project>/requirements.md <project>/modules.md`
@@ -46,9 +46,9 @@ Show one PROPOSED ACTION: modules in build order, files/folders to create or cha
 ## Stage 5: Build module by module (L2)
 
 For each approved module, in order:
-1. co-coder (sonnet, low) implements; co-mech-coder (haiku) for scaffolding / boilerplate.
-2. co-test-writer (haiku) writes tests from the module's requirement ids and runs them.
-3. Fail → co-failure-analyst (sonnet) → co-coder fixes. Same failure twice → escalate one model tier (P10). Third time → stop and report to the owner.
+1. co-coder (standard, low) implements; co-mech-coder (cheap) for scaffolding / boilerplate.
+2. co-test-writer (cheap) writes tests from the module's requirement ids and runs them.
+3. Fail → co-failure-analyst (standard) → co-coder fixes. Same failure twice → escalate one model tier (P10). Third time → stop and report to the owner.
 4. co-reviewer (+ co-security if the module touches auth, payments, PII) reviews the diff. Critical/High → back to co-coder.
 5. Mark the module done in modules.md with test evidence. Short status line to the owner, then the next module. No commit or push without an L3 approval.
 

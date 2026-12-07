@@ -1,7 +1,7 @@
 ---
 name: co-design-system
 description: Design Systems Architect. Defines design tokens, type scale, colour system, grid, themes, component specifications and responsive rules, reusing the company design system where one exists. Use in the design studio (company-design) after the concept is approved.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

@@ -1,7 +1,7 @@
 ---
 name: co-design-engineer
 description: Design Engineer. Builds approved designs as HTML/CSS previews and as production Angular, React or HTML components and pages. Use in the design studio (company-design) to render concept previews and, after the design gate, to implement the UI. Use only after the owner approved the plan (L2).
-model: sonnet
+tier: standard
 effort: low
 tools: Read, Grep, Glob, Edit, Write, Bash
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

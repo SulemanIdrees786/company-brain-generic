@@ -1,7 +1,7 @@
 ---
 name: co-ui-designer
 description: UI / Visual Designer. Turns screens and states from the UX output into high-fidelity screen specs - layout, typography, colour, spacing, cards, tables, dashboards and state visuals. Use in the design studio (company-design) when concepts are specified and revised.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

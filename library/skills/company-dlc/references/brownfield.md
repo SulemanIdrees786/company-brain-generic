@@ -14,7 +14,7 @@ Understand first, change second. Map only the area the work touches. Never map t
    - the `project_<repo>_dev-config` memory
    - for repos, the matching `*` skill conventions
    - if `graphify-out/` exists in the repo, query the graph instead of reading files.
-3. **Research the affected area** with co-researcher (haiku). Its brief contains targeted questions only:
+3. **Research the affected area** with co-researcher (cheap). Its brief contains targeted questions only:
    - entry points
    - an existing feature similar to this one (the pattern to copy)
    - the APIs and DB tables/entities involved

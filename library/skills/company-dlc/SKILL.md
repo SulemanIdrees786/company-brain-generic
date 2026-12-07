@@ -64,18 +64,18 @@ Update `state.md` after every stage: `phase`, `done`, `next`, `blocked`. It is t
 | Work | Who · model |
 |---|---|
 | Repo scan, coverage, diffs | scripts / git (no model) |
-| Area research in a brownfield repo | co-researcher · haiku |
-| Ideation: framing, options, recommendation | co-pm · sonnet; prior-art lookup co-researcher · haiku; user angle co-ux · sonnet (UI only) |
-| Intent brief, requirements, questions, scope | co-pm + co-ba · sonnet |
+| Area research in a brownfield repo | co-researcher · cheap |
+| Ideation: framing, options, recommendation | co-pm · standard; prior-art lookup co-researcher · cheap; user angle co-ux · standard (UI only) |
+| Intent brief, requirements, questions, scope | co-pm + co-ba · standard |
 | Any UI work: brief, concepts, review, design system, build, visual QA | `company-design` skill: its own models table applies |
-| Mob Elaboration views | co-architect, co-security, co-pm, co-reviewer (QA view) · sonnet/opus; co-ux · sonnet when there is a UI |
-| Architecture (L only), hard impact analysis | co-architect · opus |
+| Mob Elaboration views | co-architect, co-security, co-pm, co-reviewer (QA view) · standard/strong; co-ux · standard when there is a UI |
+| Architecture (L only), hard impact analysis | co-architect · strong |
 | Impact note (S) | orchestrator inline |
-| Implementation | co-coder · sonnet; co-mech-coder · haiku for scaffolding and boilerplate |
-| Tests | co-test-writer · haiku |
-| Failure analysis | co-failure-analyst · sonnet (opus after two failed fixes) |
-| Review | co-reviewer · sonnet (a different model from the coder when possible); + co-security for auth, PII or payments |
-| Release proposal | co-devops · haiku for config, sonnet for pipeline design |
+| Implementation | co-coder · standard; co-mech-coder · cheap for scaffolding and boilerplate |
+| Tests | co-test-writer · cheap |
+| Failure analysis | co-failure-analyst · standard (strong after two failed fixes) |
+| Review | co-reviewer · standard (a different model from the coder when possible); + co-security for auth, PII or payments |
+| Release proposal | co-devops · cheap for config, standard for pipeline design |
 
 ## References: load each one when its trigger fires
 

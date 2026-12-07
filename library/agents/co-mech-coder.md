@@ -1,7 +1,7 @@
 ---
 name: co-mech-coder
 description: Mechanical Coder. Renames, boilerplate, config and copy edits with no design decisions. Use for approved mechanical changes.
-model: haiku
+tier: cheap
 effort: low
 tools: Read, Grep, Glob, Edit, Write
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

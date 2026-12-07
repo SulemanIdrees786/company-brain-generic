@@ -1,7 +1,7 @@
 ---
 name: co-writer
 description: Tech Writer / Reporter. Writes docs, summaries, standups, commit messages and problem→solution notes.
-model: haiku
+tier: cheap
 effort: low
 tools: Read, Grep, Glob, Write
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

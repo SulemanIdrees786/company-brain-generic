@@ -1,7 +1,7 @@
 ---
 name: co-motion
 description: Interaction and Motion Designer. Specifies transitions, micro-interactions, hover and focus feedback, loading and skeleton states, and animation timing. Use in the design studio (company-design) after the concept is approved.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

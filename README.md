@@ -120,6 +120,16 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 
 `library/prompts/PROMPTS.md` holds short codes and the other prompts. The installer copies both files to `~/.claude/`.
 
+## Model tiers
+
+Agents and skills say `cheap`, `standard` or `strong`, never a model name. `registry/models.json` maps each tier to the model of each tool (Claude, Codex, Antigravity). The installer reads that map: on Claude, agents get the right `model:` line when they are installed.
+
+- `node registry/resolve-models.js show`: print the current map.
+- `node registry/resolve-models.js check`: ask each provider whether the configured model IDs still exist. It needs the API key in an environment variable (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`); the key is never stored.
+- When a model is renamed or retired: edit `registry/models.json`, run `check`, then run the installer again. No agent or skill needs editing.
+
+Codex and Antigravity model names are not filled in yet (`null` means the tool's default model is used).
+
 ## Tools and integrations
 
 Full list with commands: `library/INVENTORY.md` (secrets are redacted there).
@@ -152,7 +162,7 @@ Only an explicit "yes / go / ok / approved / proceed" opens a gate. Silence or "
 
 - Read the smallest amount that answers the task (`minimal-context`).
 - Map an existing project once, save the profile, and reuse it (`project-discovery`).
-- Use the cheapest model that can do the job: haiku for search and summaries, sonnet for scoped coding, opus for root-cause and security work. `reliable-routing` makes that choice.
+- Use the cheapest model that can do the job: cheap for search and summaries, standard for scoped coding, strong for root-cause and security work. `reliable-routing` makes that choice.
 - Split a large change only when the parts are independent (`parallel-code-work`). Coordination costs tokens too.
 
 ## Engineering governance (status: Proposed)

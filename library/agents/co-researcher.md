@@ -1,7 +1,7 @@
 ---
 name: co-researcher
 description: Researcher. Finds files, symbols, docs and web facts. Use for any lookup before deeper work.
-model: haiku
+tier: cheap
 effort: low
 tools: Read, Grep, Glob, WebFetch, WebSearch
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

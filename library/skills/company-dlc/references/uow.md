@@ -14,8 +14,8 @@ The project is never one big coding task. Every piece of work is a UOW.
 ```
 | UOW | Title | REQs | Mode | Depends | Risk | Level | Model | Status |
 |---|---|---|---|---|---|---|---|---|
-| UOW-000 | Scaffold | - | green | - | low | L2 | haiku | Accepted |
-| UOW-001 | Employee registration | R3, R4 | green | UOW-000 | med | L3 (schema) | sonnet | Approved |
+| UOW-000 | Scaffold | - | green | - | low | L2 | cheap | Accepted |
+| UOW-001 | Employee registration | R3, R4 | green | UOW-000 | med | L3 (schema) | standard | Approved |
 ```
 
 Statuses: `Draft → Ready → Approved → In Progress → Review → Verified → Accepted`. Side statuses: `Blocked (reason) · Needs Changes · Rejected · Cancelled`.

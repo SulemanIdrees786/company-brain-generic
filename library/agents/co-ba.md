@@ -1,7 +1,7 @@
 ---
 name: co-ba
 description: Business Analyst / SRS Analyst. Reads an SRS or request, extracts requirements, finds gaps and contradictions. Use before any design work.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

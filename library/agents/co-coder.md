@@ -1,7 +1,7 @@
 ---
 name: co-coder
 description: Coder (frontend / backend / full-stack). Implements an approved plan exactly. Use only after the owner approved the plan (L2).
-model: sonnet
+tier: standard
 effort: low
 tools: Read, Grep, Glob, Edit, Write, Bash
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

@@ -1,7 +1,7 @@
 ---
 name: co-test-writer
 description: QA Test Writer. Writes tests for an approved plan or change, following the repo's existing test style.
-model: haiku
+tier: cheap
 effort: low
 tools: Read, Grep, Glob, Edit, Write, Bash
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

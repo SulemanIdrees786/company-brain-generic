@@ -1,7 +1,7 @@
 ---
 name: co-creative-director
 description: Creative Director / Art Director. Sets the visual direction, product personality and premium look, proposes 2-3 genuinely different concepts, and has final design authority. Use in the design studio (company-design) at the brief, concept and approval phases.
-model: opus
+tier: strong
 effort: high
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

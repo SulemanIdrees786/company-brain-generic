@@ -1,7 +1,7 @@
 ---
 name: co-a11y
 description: Accessibility Designer. Reviews designs and built UI for WCAG 2.2 AA - contrast, keyboard use, focus, readable type, labels, target size and reduced motion. Use in the design studio (company-design) at concept review and visual QA.
-model: sonnet
+tier: standard
 effort: medium
 tools: Read, Grep, Glob, Bash
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

@@ -38,9 +38,9 @@ Spawn three read-only reviewers **in one message**. Use the briefs in [reference
 
 | Role | Model (from agent definition) | Returns |
 |---|---|---|
-| co-ba | sonnet | Traceability build-list → SRS, SRS items missing from the build list, issues Q-20… with options |
-| co-security | sonnet | Objections with severity and fix, must-build-now list, 40–60 security test cases, future risks |
-| co-architect | opus | Objections with fix, shared-service interfaces, unit-test plan per module, future issues, ordered DevOps steps |
+| co-ba | standard | Traceability build-list → SRS, SRS items missing from the build list, issues Q-20… with options |
+| co-security | standard | Objections with severity and fix, must-build-now list, 40–60 security test cases, future risks |
+| co-architect | strong | Objections with fix, shared-service interfaces, unit-test plan per module, future issues, ordered DevOps steps |
 
 State the team and models in one line before spawning. While they run, keep writing the Stage 1 docs. Never write a doc whose content depends on a pending reviewer.
 

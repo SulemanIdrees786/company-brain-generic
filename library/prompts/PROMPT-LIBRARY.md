@@ -146,7 +146,7 @@ Do not modify the code. If everything looks safe, say: "No high-confidence issue
 Before solving this, decide the cheapest RELIABLE way to do it — not the fewest tokens, not the most agents.
 1. Set a reliability target from risk: trivial 0.70 · normal coding 0.85 · production 0.90 · security/data loss 0.97 · critical/irreversible 0.99.
 2. Use the smallest setup that meets it, in this order: no agent (do it inline) → a tool (grep, tests, tsc, MCP) → one agent → parallel agents (only for independent sub-tasks) → plan + work + review (only for wide, high-risk changes). Spawn an agent only when its value (quality, time saved, errors avoided) beats its cost (tokens, latency, coordination).
-3. Choose the model by expected total cost = first attempt + chance of failure × (retry + rework) + verification. haiku for mechanical work, sonnet for normal coding, opus for root-cause debugging, architecture and security. When unsure at ≥0.90, take the higher tier.
+3. Choose the model by expected total cost = first attempt + chance of failure × (retry + rework) + verification. cheap for mechanical work, standard for normal coding, strong for root-cause debugging, architecture and security. When unsure at ≥0.90, take the higher tier.
 4. Quality gate before answering: if the evidence does not meet the target → verify with a tool → give better context → move up one model tier → change approach. Never re-run the same prompt on the same model.
 5. Report only real numbers (tokens from the harness). Label estimates "Estimated". Never invent cost, tokens saved or confidence. Show what was done, not internal reasoning.
 ```
@@ -163,21 +163,21 @@ claude --plugin-dir ~/.claude/mods/agent-monitor
 
 1. Type `/agent-monitor` to open the pane. It also opens by itself on the first subagent spawn.
 2. Run the P10 prompt. Each spawned agent gets a row, and child agents are nested under their parent.
-3. While it runs, check that the agent graph matches the plan (e.g. 1 haiku search + 1 opus root-cause, not 5 sonnets).
+3. While it runs, check that the agent graph matches the plan (e.g. 1 cheap search + 1 strong root-cause, not 5 sonnets).
    Rows tagged `[retry]` or `[escalated]` mean the quality gate stepped in.
 4. When it finishes, put the token numbers from the pane in your report. They're the real figures.
 
 Example prompt:
 ```
-P10 — Reliability 0.90. /agent-monitor is open. Find why <symptom> happens in <area>. One haiku Explore agent to locate the relevant code, then root-cause on opus. When done, report each agent's model, status and tokens from the monitor.
+P10 — Reliability 0.90. /agent-monitor is open. Find why <symptom> happens in <area>. One cheap Explore agent to locate the relevant code, then root-cause on strong. When done, report each agent's model, status and tokens from the monitor.
 ```
 
 What the pane looks like (layout only; the values here are made up, real ones come from the harness):
 ```
 ✓ Locate cardinality sync registry · Explore
-    completed · haiku · 42s · 11 tools · 18,240 tok
+    completed · cheap · 42s · 11 tools · 18,240 tok
 ● Root-cause sync loss on menu switch · general-purpose
-    working · opus · 1m35s · 7 tools (2 MCP) · … tok · last: Read
+    working · strong · 1m35s · 7 tools (2 MCP) · … tok · last: Read
 ────────────────────────────────────────
 Agents              2 spawned · 1 active · 1 done · 0 failed
 Tool calls          24 (main 6)

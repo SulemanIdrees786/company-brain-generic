@@ -1,7 +1,7 @@
 ---
 name: co-architect
 description: Architect / Tech Lead. Designs the system, picks technology, splits work into modules and tasks. Use after requirements are clear.
-model: opus
+tier: strong
 effort: high
 tools: Read, Grep, Glob
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }

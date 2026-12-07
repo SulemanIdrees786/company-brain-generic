@@ -1,7 +1,7 @@
 ---
 name: co-meeting-chair
 description: Meeting Chair. Takes conflicting opinions from roles and turns them into options for the owner. Use only when roles disagree.
-model: opus
+tier: strong
 effort: medium
 tools: Read
 metadata: { author: <your-name>, owner: <your-name>, scope: shared }
