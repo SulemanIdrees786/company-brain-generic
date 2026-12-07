@@ -8,7 +8,7 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 
 | Area | Count | Where |
 |---|---|---|
-| Agents (company roles and scouts) | 22 | `library/agents/co-*.md` |
+| Agents (company roles and scouts) | 24 | `library/agents/co-*.md` |
 | Skills (Claude Code) | 23 | `library/skills/` |
 | Prompts (P1–P10, S1) | 11 | `library/prompts/` |
 | MCP servers | 6 | `library/INVENTORY.md` |
@@ -41,7 +41,7 @@ What it does **not** install. Copy these by hand:
 
 Files with the same name in `~/.claude/` are overwritten. Nothing is deleted.
 
-After installing, run `node registry/scan.js` to refresh `registry/capabilities.md`.
+After adding a skill, agent or mod to `library/`, run `node registry/scan.js` to refresh `registry/capabilities.md`. The scan reads only the brain's own `library/` folder, so its output contains no personal data.
 
 ## How to read the brain (levels)
 
@@ -76,7 +76,7 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 
 ## Agents (company roles)
 
-22 agents are in `library/agents/`. Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery.
+24 agents are in `library/agents/`. Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
 
 | Group | Agents |
 |---|---|
@@ -187,7 +187,7 @@ Framework standards (Angular, React, Node/NestJS, .NET, Python, databases, API) 
 
 ## Keeping it current
 
-- New skill, MCP, plugin or mod installed: run `node registry/scan.js` to regenerate `registry/capabilities.md`.
+- New skill, agent or mod added to `library/`: run `node registry/scan.js` to regenerate `registry/capabilities.md`. Plugins and MCP servers are per-machine and are not listed.
 - Change a capability's risk level or role limits: edit `registry/capabilities-meta.json`, then re-run the scan.
 - `registry/capabilities.md` is generated from your own installed tools. Do not commit its output.
 - A decision approved by the owner: new file in `decisions/` from `ADR-template.md`.
