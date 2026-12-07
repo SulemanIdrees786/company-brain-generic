@@ -27,11 +27,15 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | P9 | PR Review | L0 | all | library/prompts/PROMPT-LIBRARY.md |
 | S1 | Senior Engineer, Full Lifecycle | L0 | all | library/prompts/PROMPT-LIBRARY.md |
 
-## Skills (39)
+## Skills (53)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
+| api-design-review | Review or design an HTTP API before it is built or changed - resource names, methods, status codes, pagination, error shape, versioning, idempotency and backwar | L1 | all | library/skills/api-design-review |
+| authz-permission-review | Review authorization in a backend - who can read or change which object, object-level checks against ID guessing, tenant isolation, server-side role checks, tok | L1 | all | library/skills/authz-permission-review |
 | automation-recommender | Use when a project would benefit from automation - look at its code and workflow, then recommend hooks, skills, agents or MCP servers that would save repeated w | L1 | all | library/skills/automation-recommender |
+| backend-test-strategy | Decide what to test in a backend service and at which level - unit, integration with a real database, API contract, and a few end-to-end checks - and write the | L1 | all | library/skills/backend-test-strategy |
+| background-jobs-design | Design or review background jobs, queues and scheduled tasks - idempotency, retries with backoff, dead-letter handling, ordering, payload size and monitoring. U | L1 | all | library/skills/background-jobs-design |
 | bulk-test-data-csv | Use when asked to generate large test data files - "make 1.5 million records csv", bulk upload / partial upload / upload test data, relation tables, or any CSV/ | L1 | all | library/skills/bulk-test-data-csv |
 | change-doc | Use when the user wants a plain-language document explaining a code change for the team lead / CTO - "make a document what every new thing does and old what and | L1 | all | library/skills/change-doc |
 | codebase-walkthrough | Explain an unfamiliar codebase or module to a developer joining the team - entry points, main flows, where to change common things, how to run and test it. Use | L1 | all | library/skills/codebase-walkthrough |
@@ -63,21 +67,32 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | recursive-data-traversal | Use when processing nested or tree-shaped data of unknown depth - children, siblings, nested collections, queries, compositions, cardinality/portion instances - | L1 | all | library/skills/recursive-data-traversal |
 | reliable-routing | Use before spawning subagents, running a workflow, or choosing a model for delegated work - and when the user says "P10", "cheapest reliable way", "which model" | L1 | all | library/skills/reliable-routing |
 | requirements-grilling | Use before building a feature whose requirement is vague or has no acceptance criteria - ask the owner pointed questions one at a time until the requirement is | L1 | all | library/skills/requirements-grilling |
+| role-backend-developer | Working pack for a backend developer - the checks, the brain skills to use and the outputs expected for APIs, data, jobs, integrations and services. Use when th | L1 | all | library/skills/role-backend-developer |
+| role-business-analyst | Working pack for a business analyst - turning requests and documents into testable requirements, process maps and acceptance criteria, and keeping them traceabl | L1 | all | library/skills/role-business-analyst |
+| role-devops-engineer | Working pack for a DevOps or platform engineer - pipelines, containers, environments, deployment, rollback and monitoring, with the approval gates that apply to | L1 | all | library/skills/role-devops-engineer |
+| role-forward-deployed-engineer | Working pack for a forward deployed engineer - combining customer-site discovery, integration work and product feedback, with the approval gates that apply to l | L1 | all | library/skills/role-forward-deployed-engineer |
+| role-frontend-developer | Working pack for a frontend developer - the design, state, accessibility and performance checks, and the brain skills to use for UI work. Use when the owner ask | L1 | all | library/skills/role-frontend-developer |
+| role-product-manager | Working pack for a product manager - framing problems and scope, prioritising with a stated method, planning releases and tracking status from the tracker. Use | L1 | all | library/skills/role-product-manager |
+| role-qa-engineer | Working pack for a QA engineer or test engineer - test planning, traceability from requirements to tests, bug reports, regression checks and release sign-off. U | L1 | all | library/skills/role-qa-engineer |
+| role-solution-architect | Working pack for a solution architect or tech lead - system design, architecture decision records, technology choices, integration boundaries and governance che | L1 | all | library/skills/role-solution-architect |
+| schema-migration-safety | Plan or review a database schema change or migration so it can be deployed without downtime and rolled back - expand and contract, batched backfills, safe index | L1 | all | library/skills/schema-migration-safety |
 | sdlc-stage-check | Check where a project stands in the software development lifecycle (idea, requirements, design, build, test, release, run) and which gate artifacts are missing | L1 | all | library/skills/sdlc-stage-check |
 | senior-engineer | Full lifecycle senior software engineer skill. Triggers on any request to implement a new feature, requirement, or functionality in an existing production codeb | L1 | all | library/skills/senior-engineer |
 | session-retrospective | Use at the end of a work session or a finished task - review what went wrong, what the owner corrected, and what worked, then propose lessons and memory updates | L1 | all | library/skills/session-retrospective |
 | srs-docs-pack | Use when the user gives an SRS, scope list, BRD or ERD for a new project and wants the full team documentation pack before coding - vision, stack, architecture, | L1 | all | library/skills/srs-docs-pack |
 | systematic-debugging | Use when a bug, test failure or unexpected behaviour appears and the cause is not yet known - find the root cause with evidence before proposing any fix. Trigge | L1 | all | library/skills/systematic-debugging |
 | tdd-workflow | Use when adding a feature or fixing a bug in code that has a test setup - write a failing test first, then the smallest change that makes it pass. Triggers on " | L1 | all | library/skills/tdd-workflow |
+| third-party-integration | Build or review a connection to an external service (payments, email, storage, partner APIs, webhooks) so it survives timeouts, rate limits, retries and bad res | L1 | all | library/skills/third-party-integration |
 | workspace-fleet | Use when several independent tasks should run in parallel, each in its own git worktree and branch - plan the workspaces, get the owner's approval, let each tas | L1 | all | library/skills/workspace-fleet |
 
-## Agents (29)
+## Agents (34)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
 | co-a11y | Accessibility Designer. Reviews designs and built UI for WCAG 2.2 AA - contrast, keyboard use, focus, readable type, labels, target size and reduced motion. Use | L1 | orchestrator | library/agents/co-a11y.md |
 | co-architect | Architect / Tech Lead. Designs the system, picks technology, splits work into modules and tasks. Use after requirements are clear. | L1 | orchestrator | library/agents/co-architect.md |
 | co-ba | Business Analyst / SRS Analyst. Reads an SRS or request, extracts requirements, finds gaps and contradictions. Use before any design work. | L1 | orchestrator | library/agents/co-ba.md |
+| co-challenger | Challenger. Stress-tests a plan, decision or belief from first principles - assumptions, cheapest disproving check, second- and third-order effects, alternative | L1 | orchestrator | library/agents/co-challenger.md |
 | co-coder | Coder (frontend / backend / full-stack). Implements an approved plan exactly. Use only after the owner approved the plan (L2). | L1 | orchestrator | library/agents/co-coder.md |
 | co-compliance | Compliance Reviewer. Checks a diff against company engineering standards (rule tiers, prohibited practices, naming, architecture) and writes the compliance repo | L1 | orchestrator | library/agents/co-compliance.md |
 | co-context-scout | Context scout. Read-only. Maps one area of a project (the paths you are given) and returns a short structured brief with file:line evidence. Use in parallel wit | L1 | orchestrator | library/agents/co-context-scout.md |
@@ -89,10 +104,14 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-docs-lookup | Docs Lookup. Finds the current documentation for a library, framework or API and answers with the exact call and a link to the source. Read-only. Use when a que | L1 | orchestrator | library/agents/co-docs-lookup.md |
 | co-failure-analyst | QA Failure Analyst. Explains why tests fail or a bug happens and proposes the fix. Use when tests fail or a bug is reported. | L1 | orchestrator | library/agents/co-failure-analyst.md |
 | co-independent-reviewer | Independent Reviewer. Reviews code produced by another tool or model, from the diff alone, for bugs, security issues, missing validation and missing error handl | L1 | orchestrator | library/agents/co-independent-reviewer.md |
+| co-legacy-analyst | Legacy Analyst. Recovers the requirements of an old system from its code, data, jobs, tests and documents, with evidence and a confidence level for each item. R | L1 | orchestrator | library/agents/co-legacy-analyst.md |
+| co-lifecycle-status | Lifecycle Status. Reports where a project stands in the software development lifecycle and which gate artifacts are missing before the next stage. Read-only and | L1 | orchestrator | library/agents/co-lifecycle-status.md |
 | co-mech-coder | Mechanical Coder. Renames, boilerplate, config and copy edits with no design decisions. Use for approved mechanical changes. | L1 | orchestrator | library/agents/co-mech-coder.md |
 | co-meeting-chair | Meeting Chair. Takes conflicting opinions from roles and turns them into options for the owner. Use only when roles disagree. | L1 | orchestrator | library/agents/co-meeting-chair.md |
 | co-motion | Interaction and Motion Designer. Specifies transitions, micro-interactions, hover and focus feedback, loading and skeleton states, and animation timing. Use in | L1 | orchestrator | library/agents/co-motion.md |
+| co-onboarding-guide | Onboarding Guide. Explains an unfamiliar codebase to a developer who joins the team - run commands, entry points, a main flow with file:line, where to change co | L1 | orchestrator | library/agents/co-onboarding-guide.md |
 | co-pm | Product Manager. Decides what to build and why, sets priority and scope for a request or SRS. Use before design. | L1 | orchestrator | library/agents/co-pm.md |
+| co-release-gate | Release Gate. Checks a release path against the DevOps release checklist - build, tests, image pinning, secrets, migrations, rollback, health checks and approva | L1 | orchestrator | library/agents/co-release-gate.md |
 | co-repo-auditor | Repository Auditor. Analyses an existing repository's structure, stack, versions and patterns, and records verified findings separately from assumptions, using | L1 | orchestrator | library/agents/co-repo-auditor.md |
 | co-researcher | Researcher. Finds files, symbols, docs and web facts. Use for any lookup before deeper work. | L1 | orchestrator | library/agents/co-researcher.md |
 | co-reviewer | Code Reviewer. Reviews a diff before merge for correctness, simplicity and consistency with the codebase. Use after implementation. | L1 | orchestrator | library/agents/co-reviewer.md |
