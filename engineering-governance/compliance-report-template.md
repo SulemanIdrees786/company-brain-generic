@@ -27,8 +27,10 @@ Use only these statuses: PASS · FAIL · WARNING · NOT APPLICABLE · NEEDS REVI
 | Documentation | | |
 
 ## Violations
-| # | File:line | Rule ID | Tier | Severity | Explanation | Why it matters | Recommended correction | Blocks approval? |
-|---|---|---|---|---|---|---|---|---|
+Rule status is the lifecycle status from `rule-tiers.md`. Only Approved or Active rules can give FAIL; a Proposed rule gives WARNING. Severity uses the scale in `rule-tiers.md`.
+
+| # | File:line | Rule ID | Tier | Rule status | Severity | Explanation | Why it matters | Recommended correction | Blocks approval? |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Required corrections
 1.

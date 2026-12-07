@@ -1,0 +1,1 @@
+{ "name": "esg-guard", "version": "0.1.0", "description": "Warns, never blocks, when an Edit or Write adds a pattern the engineering-governance registry marks as auto-checkable." }

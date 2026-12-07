@@ -1,0 +1,32 @@
+{
+  "_help": "External tools the company brain works well with. Nothing here is installed automatically: install each one yourself with the command shown. status: recommended (install), optional (install if you want it; may overlap a brain skill), skip (not needed for company work). registry/tooling-check.js reads this file and reports what is installed.",
+  "plugins": [
+    { "name": "context7", "marketplace": "anthropic-plugin-directory", "status": "recommended", "purpose": "Up-to-date library documentation lookup", "overlap": "used by co-docs-lookup", "install": "/plugin install context7@anthropic-plugin-directory" },
+    { "name": "superpowers", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "TDD, debugging and collaboration skills", "overlap": "tdd-workflow, systematic-debugging", "install": "/plugin install superpowers@anthropic-plugin-directory" },
+    { "name": "code-review", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "Multi-agent PR review with confidence scoring", "overlap": "pre-pr-review, co-reviewer", "install": "/plugin install code-review@anthropic-plugin-directory" },
+    { "name": "code-simplifier", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "Simplify code while keeping behaviour", "overlap": "optimize-simplify", "install": "/plugin install code-simplifier@anthropic-plugin-directory" },
+    { "name": "frontend-design", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "Frontend UI/UX design skill", "overlap": "company-design", "install": "/plugin install frontend-design@anthropic-plugin-directory" },
+    { "name": "caveman", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "Very short answer style", "overlap": "principles.md rule 5", "install": "/plugin install caveman@anthropic-plugin-directory" },
+    { "name": "claude-code-setup", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "Suggests hooks, skills and agents for a codebase", "overlap": "automation-recommender", "install": "/plugin install claude-code-setup@anthropic-plugin-directory" },
+    { "name": "impeccable", "marketplace": "impeccable", "status": "optional", "purpose": "Design commands for frontend polish and audit", "overlap": "company-design", "install": "/plugin install impeccable@impeccable" },
+    { "name": "mattpocock-skills", "marketplace": "mattpocock", "status": "optional", "purpose": "Grilling, TDD, code review and domain modelling skills", "overlap": "requirements-grilling, tdd-workflow", "install": "/plugin install mattpocock-skills@mattpocock" },
+    { "name": "serena", "marketplace": "anthropic-plugin-directory", "status": "optional", "purpose": "Semantic code navigation and refactoring (MCP, needs a local server)", "overlap": "minimal-context", "install": "/plugin install serena@anthropic-plugin-directory" },
+    { "name": "claude-mem", "marketplace": "thedotmack", "status": "optional", "purpose": "Persistent memory across sessions; stores session data on your machine", "overlap": "memory/ folder", "install": "/plugin install claude-mem@thedotmack" },
+    { "name": "task-observer", "marketplace": "one-skill-to-rule-them-all", "status": "optional", "purpose": "Logs workflow friction and proposes skill improvements", "overlap": "session-retrospective", "install": "/plugin install task-observer@one-skill-to-rule-them-all" },
+    { "name": "compound-engineering", "marketplace": "compound-engineering-plugin", "status": "skip", "purpose": "Brainstorm, plan, debug, review and compound learnings", "overlap": "plan-before-coding, senior-engineer, session-retrospective", "install": "/plugin install compound-engineering@compound-engineering-plugin" },
+    { "name": "ecc", "marketplace": "ecc", "status": "skip", "purpose": "Very large agent and skill set (71 agents, 311 skills)", "overlap": "most of the brain; loading it costs many tokens", "install": "/plugin install ecc@ecc" }
+  ],
+  "mcp_servers": [
+    { "name": "context7", "status": "recommended", "purpose": "Library documentation (hosted)", "needs": "nothing", "install": "claude mcp add context7 -s user -- npx -y @upstash/context7-mcp" },
+    { "name": "playwright", "status": "recommended", "purpose": "Browser testing with Playwright", "needs": "nothing", "install": "claude mcp add playwright -s user -- npx -y @playwright/mcp@latest" },
+    { "name": "chrome-devtools", "status": "optional", "purpose": "Inspect a Chrome page, network and console", "needs": "Chrome", "install": "claude mcp add chrome-devtools -s user -- npx -y chrome-devtools-mcp@latest" },
+    { "name": "perplexity", "status": "optional", "purpose": "Web search with citations", "needs": "PERPLEXITY_API_KEY (you add it)", "install": "claude mcp add perplexity -s user -- npx -y @perplexity-ai/mcp-server" },
+    { "name": "firecrawl", "status": "optional", "purpose": "Web scraping and search", "needs": "FIRECRAWL_API_KEY (you add it)", "install": "claude mcp add firecrawl -s user -- npx -y firecrawl-mcp" }
+  ],
+  "vscode_extensions": [
+    { "id": "dbaeumer.vscode-eslint", "status": "recommended", "purpose": "Shows lint errors (matches the auto rules in prohibited-practices.md)" },
+    { "id": "esbenp.prettier-vscode", "status": "recommended", "purpose": "Consistent formatting" },
+    { "id": "ms-playwright.playwright", "status": "recommended", "purpose": "Run and debug Playwright tests" },
+    { "id": "angular.ng-template", "status": "optional", "purpose": "Angular template language support (Angular work only)" }
+  ]
+}

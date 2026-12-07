@@ -8,6 +8,24 @@
 
 Rule of thumb: if a rule would stop a sensible change without a security or correctness reason, it is R or C, not M.
 
+### Examples
+
+- **M:** "Never commit a private key." A leak is a security failure, so this blocks.
+- **R:** "Use the `async` pipe instead of a manual `subscribe` when it fits." Good practice; a violation is a warning.
+- **C:** "Put data access behind a repository layer." Depends on project size and design; the reviewer checks the choice is justified and does not enforce it.
+
+## Severity scale
+
+Used by the compliance report and the project audit. One scale everywhere.
+
+- **Critical:** exploitable security issue or data loss. Must be fixed before merge.
+- **High:** correctness or security risk. Must be fixed before merge.
+- **Medium:** maintainability or performance risk. Fix in this change or record a ticket.
+- **Low:** minor issue. Optional.
+- **Info:** a note, no action.
+
+A violated Approved or Active M rule is at least High. A violated R rule is at most Medium.
+
 ## Rule ID format
 
 `<AREA>-<NNN>`, for example `ANG-001`, `GEN-004`, `SEC-002`.

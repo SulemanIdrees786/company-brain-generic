@@ -43,7 +43,7 @@ Evidence: <filled at Verified: test output line, review verdict, diff stat>
 | REQ | UOW | Files | Tests | Status |
 |---|---|---|---|---|
 | R3 | UOW-001 | src/employee/register.ts | register.spec.ts | Verified |
-| R9 | - | - | - | dropped (ADR-0004) |
+| R9 | - | - | - | dropped (ADR-NNNN) |
 ```
 
 Planning gate: run `node S/trace-check.js P/requirements.md P/uow.md`. Every ID must be in a UOW. Close: run `node S/trace-check.js P/requirements.md P/trace.md --trace`. Every ID needs a UOW and a test, or a dropped/deferred status that cites an ADR.

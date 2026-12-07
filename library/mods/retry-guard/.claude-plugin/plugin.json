@@ -1,0 +1,1 @@
+{ "name": "retry-guard", "version": "0.1.0", "description": "Warns, never blocks, when the same shell command fails three times without succeeding, so a retry loop stops and reports." }

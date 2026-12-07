@@ -39,4 +39,4 @@ Never paste passwords, API keys, client credentials, production DB exports or ND
 | PR review | P9 |
 | Agents and model choice | P10 |
 
-Full text: `~/.claude/PROMPT-LIBRARY.md`.
+Full text: `library/prompts/PROMPT-LIBRARY.md`.
