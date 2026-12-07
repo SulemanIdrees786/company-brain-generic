@@ -1,0 +1,1 @@
+{ "name": "search-budget-guard", "version": "0.1.0", "description": "Warns, never blocks, after 20 reads and searches in a row with no edit, so an investigation that has drifted too deep is noticed and reported." }

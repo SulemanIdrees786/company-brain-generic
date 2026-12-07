@@ -1,0 +1,1 @@
+{ "name": "repro-first-guard", "version": "0.1.0", "description": "Warns, never blocks, once per session when source code is edited before any test or run command has been executed (reproduce the failure first)." }

@@ -85,7 +85,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | third-party-integration | Build or review a connection to an external service (payments, email, storage, partner APIs, webhooks) so it survives timeouts, rate limits, retries and bad res | L1 | all | library/skills/third-party-integration |
 | workspace-fleet | Use when several independent tasks should run in parallel, each in its own git worktree and branch - plan the workspaces, get the owner's approval, let each tas | L1 | all | library/skills/workspace-fleet |
 
-## Agents (34)
+## Agents (36)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
@@ -102,8 +102,10 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-design-system | Design Systems Architect. Defines design tokens, type scale, colour system, grid, themes, component specifications and responsive rules, reusing the company des | L1 | orchestrator | library/agents/co-design-system.md |
 | co-devops | DevOps / Release. Reads CI/CD and config, prepares release and deployment proposals. Use for pipeline, build and release questions. | L1 | orchestrator | library/agents/co-devops.md |
 | co-docs-lookup | Docs Lookup. Finds the current documentation for a library, framework or API and answers with the exact call and a link to the source. Read-only. Use when a que | L1 | orchestrator | library/agents/co-docs-lookup.md |
+| co-evidence-checker | Evidence Checker. Reads a finished report and checks that each claim has evidence (file:line or command output) at the investigation level it states. Marks unsu | L1 | orchestrator | library/agents/co-evidence-checker.md |
 | co-failure-analyst | QA Failure Analyst. Explains why tests fail or a bug happens and proposes the fix. Use when tests fail or a bug is reported. | L1 | orchestrator | library/agents/co-failure-analyst.md |
 | co-independent-reviewer | Independent Reviewer. Reviews code produced by another tool or model, from the diff alone, for bugs, security issues, missing validation and missing error handl | L1 | orchestrator | library/agents/co-independent-reviewer.md |
+| co-investigation-lead | Investigation Lead. Runs a problem investigation level by level (symptom, failing point, direct path, module, system, history), picks the starting level from se | L1 | orchestrator | library/agents/co-investigation-lead.md |
 | co-legacy-analyst | Legacy Analyst. Recovers the requirements of an old system from its code, data, jobs, tests and documents, with evidence and a confidence level for each item. R | L1 | orchestrator | library/agents/co-legacy-analyst.md |
 | co-lifecycle-status | Lifecycle Status. Reports where a project stands in the software development lifecycle and which gate artifacts are missing before the next stage. Read-only and | L1 | orchestrator | library/agents/co-lifecycle-status.md |
 | co-mech-coder | Mechanical Coder. Renames, boilerplate, config and copy edits with no design decisions. Use for approved mechanical changes. | L1 | orchestrator | library/agents/co-mech-coder.md |
@@ -124,11 +126,13 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-version-scout | Version Scout. Reads manifests and lock files and reports exact technology versions for the project audit, each with its source file. Read-only. Use before fill | L1 | orchestrator | library/agents/co-version-scout.md |
 | co-writer | Tech Writer / Reporter. Writes docs, summaries, standups, commit messages and problem→solution notes. | L1 | orchestrator | library/agents/co-writer.md |
 
-## Mods (4)
+## Mods (6)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
 | agent-monitor | Live Agent Activity Monitor pane: subagents, models, status, tool/MCP calls and exact token usage from the harness | L0 | all | library/mods/agent-monitor |
 | company-gate | Asks the owner before any L3 action (push, merge, deploy, migration, destructive delete, external writes), per company-brain permission-policy.md. | L0 | all | library/mods/company-gate |
 | esg-guard | Warns, never blocks, when an Edit or Write adds a pattern the engineering-governance registry marks as auto-checkable. | L0 | all | library/mods/esg-guard |
+| repro-first-guard | Warns, never blocks, once per session when source code is edited before any test or run command has been executed (reproduce the failure first). | L0 | all | library/mods/repro-first-guard |
 | retry-guard | Warns, never blocks, when the same shell command fails three times without succeeding, so a retry loop stops and reports. | L0 | all | library/mods/retry-guard |
+| search-budget-guard | Warns, never blocks, after 20 reads and searches in a row with no edit, so an investigation that has drifted too deep is noticed and reported. | L0 | all | library/mods/search-budget-guard |

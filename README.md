@@ -57,6 +57,8 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 | L5 | Git history of those files | Regressions, "why is it like this" |
 | L6 | Whole repository | Almost never |
 
+For problem investigation (bugs, failures), the depth levels D0–D5 in `company/investigation-depth.md` apply instead: start at the symptom, go one level at a time, and stop at the first level that verifies the cause.
+
 ## Folder map
 
 | Path | What it holds |
@@ -76,14 +78,14 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 
 ## Agents (company roles)
 
-34 agents are in `library/agents/`. Five of them (`co-legacy-analyst`, `co-release-gate`, `co-challenger`, `co-onboarding-guide`, `co-lifecycle-status`) mirror skills, for use when a read-only agent fits better. `co-independent-reviewer` reviews code from another tool using the diff alone. `co-docs-lookup` finds current library documentation (cheap tier, read-only). Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
+36 agents are in `library/agents/`. Five of them (`co-legacy-analyst`, `co-release-gate`, `co-challenger`, `co-onboarding-guide`, `co-lifecycle-status`) mirror skills, for use when a read-only agent fits better. `co-independent-reviewer` reviews code from another tool using the diff alone. `co-docs-lookup` finds current library documentation (cheap tier, read-only). Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
 
 | Group | Agents |
 |---|---|
 | Requirements and product | `co-ba` (business analyst, SRS), `co-pm` (product manager), `co-ux` (user journeys, UI states) |
 | Design | `co-creative-director`, `co-ui-designer`, `co-design-system`, `co-design-engineer`, `co-design-critic`, `co-motion`, `co-a11y` |
 | Architecture and build | `co-architect` (tech lead, modules, tasks), `co-coder` (implements an approved plan), `co-mech-coder` (renames and config edits) |
-| Quality and review | `co-test-writer`, `co-reviewer` (code review before merge), `co-failure-analyst` (test failures and bugs), `co-security` (auth, input, secrets) |
+| Quality and review | `co-test-writer`, `co-reviewer` (code review before merge), `co-failure-analyst` (test failures and bugs), `co-security` (auth, input, secrets), `co-investigation-lead` (runs a bug investigation level by level, read-only), `co-evidence-checker` (checks each claim in a report has evidence at its stated level) |
 | Delivery and coordination | `co-devops` (pipelines, release), `co-researcher` (lookups), `co-docs-lookup` (current library docs), `co-context-scout` (read-only area mapping), `co-meeting-chair` (turns disagreements into options), `co-writer` (docs and commit messages) |
 
 The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compliance`) and the rule-authoring and version agents are described in `engineering-governance/README.md`.
@@ -150,11 +152,13 @@ External tools that work well with this brain, with install commands, status (re
 
 Check what is installed on your machine with `node registry/tooling-check.js`. It prints names only and installs nothing.
 
-**Mods (4):**
+**Mods (6):**
 - `company-gate`: a hook that asks for approval before any L3 action (push, merge, deploy, migration, destructive delete, external writes). Register it from `hooks/hooks.json`.
 - `esg-guard`: warns, never blocks, when an Edit or Write adds a pattern the engineering-governance rules mark as auto-checkable.
 - `retry-guard`: warns, never blocks, after the same shell command fails three times without succeeding, so a retry loop stops and reports.
 - `agent-monitor`: a live "Agent Activity Monitor" pane. It tracks agent spawns, tool calls and turn completions, which supports the routing checks in P10. Includes tests in `tests/`.
+- `repro-first-guard`: warns, never blocks, once per session when source code is edited before any test or run command. Reproduce the failure first (see `company/investigation-depth.md`).
+- `search-budget-guard`: warns, never blocks, after 20 reads and searches in a row with no edit, so an investigation that has gone too deep gets stated and reported.
 
 ## Permissions and approval
 
