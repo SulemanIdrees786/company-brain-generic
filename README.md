@@ -8,8 +8,8 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 
 | Area | Count | Where |
 |---|---|---|
-| Agents (company roles and scouts) | 27 | `library/agents/co-*.md` |
-| Skills (Claude Code) | 23 | `library/skills/` |
+| Agents (company roles and scouts) | 28 | `library/agents/co-*.md` |
+| Skills (Claude Code) | 28 | `library/skills/` |
 | Prompts (P1–P10, S1) | 11 | `library/prompts/` |
 | MCP servers | 6 | `library/INVENTORY.md` |
 | Plugins | 14 | `library/INVENTORY.md` |
@@ -71,12 +71,12 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 | `memory/` | Standing rules, lessons, recurring issues and project notes (`MEMORY.md` is the index) |
 | `projects/<repo>/` | Per-project context: profile, state, requirements, architecture, traceability. Created when a project first uses the brain |
 | `projects/_template/` | Empty project template for the `company-dlc` lifecycle |
-| `registry/` | `capabilities.md` (generated list), `capabilities-meta.json` (risk and role limits), `scan.js`, `export.js` |
-| `library/` | Skills, agents, mods, prompts, config and inventory, ready to copy |
+| `registry/` | `capabilities.md` (generated list), `capabilities-meta.json` (risk and role limits), `scan.js` (capabilities from the library), `tooling.json` and `tooling.md` (recommended external tools), `tooling-check.js` (read-only check of what is installed) |
+| `library/` | Skills, agents, mods, prompts and config, ready to copy |
 
 ## Agents (company roles)
 
-27 agents are in `library/agents/`. Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
+28 agents are in `library/agents/`. `co-docs-lookup` finds current library documentation (cheap tier, read-only). Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
 
 | Group | Agents |
 |---|---|
@@ -84,20 +84,21 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 | Design | `co-creative-director`, `co-ui-designer`, `co-design-system`, `co-design-engineer`, `co-design-critic`, `co-motion`, `co-a11y` |
 | Architecture and build | `co-architect` (tech lead, modules, tasks), `co-coder` (implements an approved plan), `co-mech-coder` (renames and config edits) |
 | Quality and review | `co-test-writer`, `co-reviewer` (code review before merge), `co-failure-analyst` (test failures and bugs), `co-security` (auth, input, secrets) |
-| Delivery and coordination | `co-devops` (pipelines, release), `co-researcher` (lookups), `co-context-scout` (read-only area mapping), `co-meeting-chair` (turns disagreements into options), `co-writer` (docs and commit messages) |
+| Delivery and coordination | `co-devops` (pipelines, release), `co-researcher` (lookups), `co-docs-lookup` (current library docs), `co-context-scout` (read-only area mapping), `co-meeting-chair` (turns disagreements into options), `co-writer` (docs and commit messages) |
 
 The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compliance`) and the rule-authoring and version agents are described in `engineering-governance/README.md`.
 
 ## Skills (Claude Code)
 
-23 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
+28 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
 
 | Group | Skills | Purpose |
 |---|---|---|
 | Orchestration | `company`, `company-dlc`, `company-srs`, `company-design`, `srs-docs-pack` | Route a task to the company roles, run a full project lifecycle, turn an SRS into modules and code, run the design studio, make a documentation pack |
 | Development flow | `dev-feature`, `dev-fix`, `dev-bug-investigation`, `dev-browser-testing`, `dev-git-workflow`, `dev-ship` | Feature work, bug fixes, root-cause investigation, browser testing, git actions, and shipping a branch with a PR |
 | Context and discovery | `minimal-context`, `project-discovery`, `parallel-code-work` | Read the fewest files needed; map an existing project with parallel read-only scouts; split a large code change across agents with file ownership |
-| Planning and quality | `plan-before-coding`, `senior-engineer`, `optimize-simplify`, `pre-pr-review`, `reliable-routing` | Plan before coding, full lifecycle for big features, simplify slow code, review before PR, choose the cheapest reliable agent or model |
+| Planning and quality | `plan-before-coding`, `requirements-grilling` (questions before a vague build), `senior-engineer`, `optimize-simplify`, `pre-pr-review`, `reliable-routing`, `tdd-workflow` (failing test first), `systematic-debugging` (root cause before a fix) |
+| Setup and learning | `automation-recommender` (hooks, skills, agents a project would benefit from), `session-retrospective` (lessons for the owner to approve) | Plan before coding, full lifecycle for big features, simplify slow code, review before PR, choose the cheapest reliable agent or model |
 | Data and code helpers | `recursive-data-traversal`, `bulk-test-data-csv`, `change-doc`, `graphify` | Nested data, large test CSVs, plain-language change documents, knowledge graph of a codebase |
 
 ## Prompts (P1–P10 and S1)

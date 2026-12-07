@@ -20,10 +20,11 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | P9 | PR Review | L0 | all | library/prompts/PROMPT-LIBRARY.md |
 | S1 | Senior Engineer, Full Lifecycle | L0 | all | library/prompts/PROMPT-LIBRARY.md |
 
-## Skills (23)
+## Skills (28)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
+| automation-recommender | Use when a project would benefit from automation - look at its code and workflow, then recommend hooks, skills, agents or MCP servers that would save repeated w | L1 | all | library/skills/automation-recommender |
 | bulk-test-data-csv | Use when asked to generate large test data files - "make 1.5 million records csv", bulk upload / partial upload / upload test data, relation tables, or any CSV/ | L1 | all | library/skills/bulk-test-data-csv |
 | change-doc | Use when the user wants a plain-language document explaining a code change for the team lead / CTO - "make a document what every new thing does and old what and | L1 | all | library/skills/change-doc |
 | company | Use when the user says "/company <task>", "company mode", "give this to the team", "team se karwao", or wants a task handled by the AI company roles (PM, BA, Ar | L1 | all | library/skills/company |
@@ -45,10 +46,14 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | project-discovery | Use when the user wants the full picture of an existing project (architecture, modules, data model, APIs, conventions, risks), or a new project must be learned | L1 | all | library/skills/project-discovery |
 | recursive-data-traversal | Use when processing nested or tree-shaped data of unknown depth - children, siblings, nested collections, queries, compositions, cardinality/portion instances - | L1 | all | library/skills/recursive-data-traversal |
 | reliable-routing | Use before spawning subagents, running a workflow, or choosing a model for delegated work - and when the user says "P10", "cheapest reliable way", "which model" | L1 | all | library/skills/reliable-routing |
+| requirements-grilling | Use before building a feature whose requirement is vague or has no acceptance criteria - ask the owner pointed questions one at a time until the requirement is | L1 | all | library/skills/requirements-grilling |
 | senior-engineer | Full lifecycle senior software engineer skill. Triggers on any request to implement a new feature, requirement, or functionality in an existing production codeb | L1 | all | library/skills/senior-engineer |
+| session-retrospective | Use at the end of a work session or a finished task - review what went wrong, what the owner corrected, and what worked, then propose lessons and memory updates | L1 | all | library/skills/session-retrospective |
 | srs-docs-pack | Use when the user gives an SRS, scope list, BRD or ERD for a new project and wants the full team documentation pack before coding - vision, stack, architecture, | L1 | all | library/skills/srs-docs-pack |
+| systematic-debugging | Use when a bug, test failure or unexpected behaviour appears and the cause is not yet known - find the root cause with evidence before proposing any fix. Trigge | L1 | all | library/skills/systematic-debugging |
+| tdd-workflow | Use when adding a feature or fixing a bug in code that has a test setup - write a failing test first, then the smallest change that makes it pass. Triggers on " | L1 | all | library/skills/tdd-workflow |
 
-## Agents (27)
+## Agents (28)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
@@ -63,6 +68,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-design-engineer | Design Engineer. Builds approved designs as HTML/CSS previews and as production Angular, React or HTML components and pages. Use in the design studio (company-d | L1 | orchestrator | library/agents/co-design-engineer.md |
 | co-design-system | Design Systems Architect. Defines design tokens, type scale, colour system, grid, themes, component specifications and responsive rules, reusing the company des | L1 | orchestrator | library/agents/co-design-system.md |
 | co-devops | DevOps / Release. Reads CI/CD and config, prepares release and deployment proposals. Use for pipeline, build and release questions. | L1 | orchestrator | library/agents/co-devops.md |
+| co-docs-lookup | Docs Lookup. Finds the current documentation for a library, framework or API and answers with the exact call and a link to the source. Read-only. Use when a que | L1 | orchestrator | library/agents/co-docs-lookup.md |
 | co-failure-analyst | QA Failure Analyst. Explains why tests fail or a bug happens and proposes the fix. Use when tests fail or a bug is reported. | L1 | orchestrator | library/agents/co-failure-analyst.md |
 | co-mech-coder | Mechanical Coder. Renames, boilerplate, config and copy edits with no design decisions. Use for approved mechanical changes. | L1 | orchestrator | library/agents/co-mech-coder.md |
 | co-meeting-chair | Meeting Chair. Takes conflicting opinions from roles and turns them into options for the owner. Use only when roles disagree. | L1 | orchestrator | library/agents/co-meeting-chair.md |
