@@ -189,6 +189,55 @@ Tokens · main loop  31,502 over 4 turns
 Status icons: `○` queued · `●` working · `⏳` waiting · `◌` idle · `✓` completed · `✗` failed · `■` killed · `⊘` refused.
 The pane doesn't show cost or "tokens saved", because there's no real baseline to compare against.
 
+## P11 — Legacy Requirements Recovery
+```
+Recover the requirements of this legacy system from its code, database, routes, jobs, tests and documents. Do not assume the old documents are correct. For each behaviour write "The system does X when Y" with evidence (file:line or test name) and a confidence level: Verified, Read or Inferred. List business rules, contradictions between code and documents, and questions for me. Read only; do not change code. Output: FR, NFR and BR lists with IDs.
+```
+
+Skill: `legacy-requirements-recovery`
+
+## P12 — New Project Kickoff
+```
+Start a new project: <one-line idea>. Produce: problem statement and success measure, users and their top three jobs, in-scope and out-of-scope lists, the smallest MVP that proves the core job, two or three stack options with trade-offs (recommend one, with version), a repository setup checklist with no secret values, and a first milestone of three to five tasks with exit criteria. No code until I approve the scope. Keep it to two pages.
+```
+
+Skill: `new-project-kickoff`
+
+## P13 — DevOps Release Check
+```
+Review the release path for <project or repo>. Check the build (pinned, reproducible), CI tests, image pinning, container user, secret handling, migrations and their reversibility, the rollback step, health checks, monitoring and alerts, and the approval record. Mark each check PASS, FAIL or NOT CHECKED with evidence and the command I can run. Do not deploy. Give a recommendation: release, release with named risks, or hold.
+```
+
+Skill: `devops-release-check`
+
+## P14 — Forward Deployed Engineering Visit
+```
+I am visiting <customer or site> to connect our product to their workflow. Prepare: goals, people, systems and data access needed, risks, and who approves changes. During the visit, record each workflow step, workaround and wait time. After it, write a field note: done, learned, blocked, decisions needed, and product requests with evidence (who, how often, cost). No customer data or secrets in the notes.
+```
+
+Skill: `forward-deployed-engineer`
+
+## P15 — First-Principles Challenge
+```
+Challenge this plan from first principles: <plan or decision>. State the claim in one sentence. List its assumptions and mark each Verified or Assumed. For each assumption, name what would prove it false and the cheapest check. Map first-, second- and third-order effects. List alternatives, including doing nothing. Give a verdict: keep, change, or test first, with the test and its pass condition. No flattery.
+```
+
+Skill: `first-principles-challenge`
+
+## P16 — Codebase Walkthrough for a New Developer
+```
+Explain this codebase to a developer who joins today: <repo or module>. Give the run, test and build commands from the project's own files, the entry points, one common flow step by step with file:line, the main data model, a table of the five most common changes and the files to touch, the risky shared code, and the known gaps. Cite file:line for every claim. Read only.
+```
+
+Skill: `codebase-walkthrough`
+
+## P17 — SDLC Stage Check
+```
+Where does <project> stand in the lifecycle? Find the current stage from evidence (tickets, branches, documents, CI status). For each gate (requirements, design, build, test, release, run), mark Met, Missing or Unknown with the evidence. Then list the missing artifacts for the next stage and the decisions I need to make. Mark a gate Met only with evidence. Do not move the project forward.
+```
+
+Skill: `sdlc-stage-check`
+
 ## Quick reference
 | Situation | Use |
 |---|---|

@@ -9,8 +9,8 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 | Area | Count | Where |
 |---|---|---|
 | Agents (company roles and scouts) | 29 | `library/agents/co-*.md` |
-| Skills (Claude Code) | 32 | `library/skills/` |
-| Prompts (P1–P10, S1) | 11 | `library/prompts/` |
+| Skills (Claude Code) | 39 | `library/skills/` |
+| Prompts (P1–P17, S1) | 18 | `library/prompts/` |
 | MCP servers | 5 | `registry/tooling.json` |
 | Plugins | 14 | `registry/tooling.json` |
 | VS Code extensions | 4 | `registry/tooling.json` |
@@ -90,7 +90,7 @@ The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compl
 
 ## Skills (Claude Code)
 
-32 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
+39 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
 
 | Group | Skills | Purpose |
 |---|---|---|
@@ -99,6 +99,7 @@ The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compl
 | Context and discovery | `minimal-context`, `project-discovery`, `parallel-code-work` | Read the fewest files needed; map an existing project with parallel read-only scouts; split a large code change across agents with file ownership |
 | Planning and quality | `plan-before-coding`, `requirements-grilling` (questions before a vague build), `senior-engineer`, `optimize-simplify`, `pre-pr-review`, `reliable-routing`, `tdd-workflow` (failing test first), `systematic-debugging` (root cause before a fix) |
 | Autonomy and checks | `iterate-until-green` (fix loop with stop rules), `installed-api-check` (verify a call against the installed version), `workspace-fleet` (parallel git worktrees, reviewed before merge), `design-reference-scan` (patterns from references, no copied branding) |
+| Roles and lifecycle | `new-project-kickoff` (new product scope and stack), `legacy-requirements-recovery` (requirements from old code), `sdlc-stage-check` (gate status), `devops-release-check` (pipeline and release review), `forward-deployed-engineer` (customer-site work and field notes), `first-principles-challenge` (stress-test a plan), `codebase-walkthrough` (onboarding a developer) |
 | Setup and learning | `automation-recommender` (hooks, skills, agents a project would benefit from), `session-retrospective` (lessons for the owner to approve) | Plan before coding, full lifecycle for big features, simplify slow code, review before PR, choose the cheapest reliable agent or model |
 | Data and code helpers | `recursive-data-traversal`, `bulk-test-data-csv`, `change-doc`, `graphify` | Nested data, large test CSVs, plain-language change documents, knowledge graph of a codebase |
 
