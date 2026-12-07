@@ -1,0 +1,7 @@
+{
+  "name": "agent-monitor",
+  "version": "0.1.0",
+  "description": "Live Agent Activity Monitor pane: subagents, models, status, tool/MCP calls and exact token usage from the harness",
+  "author": { "name": "the user" },
+  "types": "./types/index.d.ts"
+}

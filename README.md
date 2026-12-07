@@ -1,0 +1,184 @@
+# Company Brain
+
+Shared, generic knowledge for AI assistants: rules, roles, skills, prompts, tool setup and memory. Any tool can use it: Claude Code, Codex, Antigravity, GPT, Gemini or a local model. Start with `AGENTS.md`.
+
+It is read, not run. An installer can copy the parts that Claude Code needs into `~/.claude/`. Replace every `<your-name>` and `<placeholder>` with your own values before use.
+
+## Contents at a glance
+
+| Area | Count | Where |
+|---|---|---|
+| Agents (company roles and scouts) | 22 | `library/agents/co-*.md` |
+| Skills (Claude Code) | 23 | `library/skills/` |
+| Prompts (P1–P10, S1) | 11 | `library/prompts/` |
+| MCP servers | 6 | `library/INVENTORY.md` |
+| Plugins | 14 | `library/INVENTORY.md` |
+| VS Code extensions | 32 | `library/INVENTORY.md` |
+| Mods (hooks) | 2 | `library/mods/` |
+| Architecture decisions (ADRs) | 7 | `decisions/` |
+| Memory files | 12 | `memory/` |
+
+## Install on a new machine
+
+```
+node install-to-claude.js                      # brain goes to ~/company-brain
+node install-to-claude.js "<path-to-brain>"    # or use an existing folder
+```
+
+What the installer does:
+1. Copies the brain to the target folder (skips `.git`).
+2. Replaces the `{{BRAIN}}` placeholder in every text file with the real path, so skills and agents can find the brain.
+3. Copies `library/skills/`, `library/agents/`, `library/mods/` and the prompt library (`PROMPT-LIBRARY.md`, `PROMPTS.md`) into `~/.claude/`.
+
+Other tools:
+- **Codex** reads `AGENTS.md` at the repository root automatically.
+- **Antigravity** reads `AGENTS.md` and `.agents/rules/*.md`. Copy `adapters/antigravity/rules/company-brain.md` into your workspace `.agents/rules/`. To build one workflow per skill, run `node adapters/antigravity/build-workflows.js` (the workflow folder name is not confirmed in the official docs).
+
+What it does **not** install. Copy these by hand:
+- `library/config/CLAUDE.md` and `settings.json`: your global Claude settings. Copying them would overwrite your own.
+- `library/skills-claude-ai/`: skills for the claude.ai web app, not Claude Code.
+- MCP servers and plugins: see "Tools and integrations" below for the install commands.
+
+Files with the same name in `~/.claude/` are overwritten. Nothing is deleted.
+
+After installing, run `node registry/scan.js` to refresh `registry/capabilities.md`.
+
+## How to read the brain (levels)
+
+Read the smallest amount that answers the task. Go one level deeper only when the current level is not enough.
+
+| Level | Read | When |
+|---|---|---|
+| L0 | The task itself | Always |
+| L1 | `company/principles.md`, `company/permission-policy.md` | Always (short) |
+| L2 | `decisions/` ADRs that touch the task | Before proposing a design |
+| L3 | `projects/<repo>/` context, requirements, architecture | Project work |
+| L4 | Relevant source files and symbols (search, don't dump) | Implementation |
+| L5 | Git history of those files | Regressions, "why is it like this" |
+| L6 | Whole repository | Almost never |
+
+## Folder map
+
+| Path | What it holds |
+|---|---|
+| `AGENTS.md` | Entry point for any AI tool |
+| `company/principles.md` | How work is done: think first, simplicity, surgical changes, ask before changing |
+| `company/permission-policy.md` | Permission levels L0–L4 (see "Permissions and approval" below) |
+| `company/engineering-standards.md` | Gates, commits, bug handling, reports |
+| `engineering-governance/` | Engineering rules (status: **Proposed**, see below) |
+| `roles/roles.md` | Each AI role: job, model, effort level and allowed tools |
+| `decisions/` | Architecture Decision Records, one file per decision, plus `ADR-template.md` |
+| `memory/` | Standing rules, lessons, recurring issues and project notes (`MEMORY.md` is the index) |
+| `projects/<repo>/` | Per-project context: profile, state, requirements, architecture, traceability. Created when a project first uses the brain |
+| `projects/_template/` | Empty project template for the `company-dlc` lifecycle |
+| `registry/` | `capabilities.md` (generated list), `capabilities-meta.json` (risk and role limits), `scan.js`, `export.js` |
+| `library/` | Skills, agents, mods, prompts, config and inventory, ready to copy |
+
+## Agents (company roles)
+
+22 agents are in `library/agents/`. Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery.
+
+| Group | Agents |
+|---|---|
+| Requirements and product | `co-ba` (business analyst, SRS), `co-pm` (product manager), `co-ux` (user journeys, UI states) |
+| Design | `co-creative-director`, `co-ui-designer`, `co-design-system`, `co-design-engineer`, `co-design-critic`, `co-motion`, `co-a11y` |
+| Architecture and build | `co-architect` (tech lead, modules, tasks), `co-coder` (implements an approved plan), `co-mech-coder` (renames and config edits) |
+| Quality and review | `co-test-writer`, `co-reviewer` (code review before merge), `co-failure-analyst` (test failures and bugs), `co-security` (auth, input, secrets) |
+| Delivery and coordination | `co-devops` (pipelines, release), `co-researcher` (lookups), `co-context-scout` (read-only area mapping), `co-meeting-chair` (turns disagreements into options), `co-writer` (docs and commit messages) |
+
+**Referenced but missing from this library:** `co-compliance`, `co-repo-auditor` and `co-standards-orchestrator` are named in `engineering-governance/README.md` and `registry/capabilities.md`. They are not in the repo yet. Add them to `library/agents/` before relying on the governance workflow.
+
+## Skills (Claude Code)
+
+23 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
+
+| Group | Skills | Purpose |
+|---|---|---|
+| Orchestration | `company`, `company-dlc`, `company-srs`, `company-design`, `srs-docs-pack` | Route a task to the company roles, run a full project lifecycle, turn an SRS into modules and code, run the design studio, make a documentation pack |
+| Development flow | `dev-feature`, `dev-fix`, `dev-bug-investigation`, `dev-browser-testing`, `dev-git-workflow`, `dev-ship` | Feature work, bug fixes, root-cause investigation, browser testing, git actions, and shipping a branch with a PR |
+| Context and discovery | `minimal-context`, `project-discovery`, `parallel-code-work` | Read the fewest files needed; map an existing project with parallel read-only scouts; split a large code change across agents with file ownership |
+| Planning and quality | `plan-before-coding`, `senior-engineer`, `optimize-simplify`, `pre-pr-review`, `reliable-routing` | Plan before coding, full lifecycle for big features, simplify slow code, review before PR, choose the cheapest reliable agent or model |
+| Data and code helpers | `recursive-data-traversal`, `bulk-test-data-csv`, `change-doc`, `graphify` | Nested data, large test CSVs, plain-language change documents, knowledge graph of a codebase |
+
+## Prompts (P1–P10 and S1)
+
+`library/prompts/PROMPT-LIBRARY.md` is the reference for the daily prompts. Each prompt maps to one skill.
+
+| Prompt | Use it when | Skill |
+|---|---|---|
+| P1 Recursive Data Traversal | Nested or tree data | `recursive-data-traversal` |
+| P2 Root Cause Analysis | Bug with unclear cause | `dev-bug-investigation` |
+| P3 Analyze First, Plan Before Coding | Needs a design | `plan-before-coding` |
+| P4 Development Analysis and Implementation Rule | Scoped change | `plan-before-coding` |
+| P5 New Feature | New component, API or module | `plan-before-coding` |
+| P6 Bug Fix | Known bug | `dev-bug-investigation` |
+| P7 Existing Code Change | Changing working behaviour | `plan-before-coding` |
+| P8 Optimize and Simplify | Slow or complex code | `optimize-simplify` |
+| P9 PR Review | Before merge | `pre-pr-review` |
+| P10 Reliable Routing | Before delegating to agents or models | `reliable-routing` + `/agent-monitor` |
+| S1 Senior Engineer, Full Lifecycle | Large feature | `senior-engineer` |
+
+`library/prompts/PROMPTS.md` holds short codes and the other prompts. The installer copies both files to `~/.claude/`.
+
+## Tools and integrations
+
+Full list with commands: `library/INVENTORY.md` (secrets are redacted there).
+
+**MCP servers (6):** `integrated-browser-mcp`, `browsermcp`, `chrome-devtools`, `playwright`, `perplexity`, `firecrawl`. Add each with `claude mcp add <name> -s user -- <command>`, then set the API key yourself (`perplexity` and `firecrawl` need one).
+
+**Plugins (14):** `context7`, `code-simplifier`, `code-review`, `serena`, `superpowers`, `frontend-design`, `caveman`, `impeccable`, `claude-code-setup`, `claude-mem`, `compound-engineering`, `task-observer`, `mattpocock-skills`, `ecc`. Install with `/plugin install <plugin>@<marketplace>`. The marketplace names are listed in `INVENTORY.md`.
+
+**VS Code extensions (32):** listed by name in `INVENTORY.md`. They are not installed by the script.
+
+**Mods (2):**
+- `company-gate`: a hook that asks for approval before any L3 action (push, merge, deploy, migration, destructive delete, external writes). Register it from `hooks/hooks.json`.
+- `agent-monitor`: a live "Agent Activity Monitor" pane. It tracks agent spawns, tool calls and turn completions, which supports the routing checks in P10. Includes tests in `tests/`.
+
+## Permissions and approval
+
+Defined in `company/permission-policy.md`:
+
+| Level | Name | Approval |
+|---|---|---|
+| L0 | Read: read code, docs, git history, registry | None |
+| L1 | Propose: plans, designs, drafts in chat | None (output is a proposal) |
+| L2 | Build: edit files, add dependencies, local commits, branches | Once per approved plan |
+| L3 | Dangerous: production deploy, migrations, deleting files or records, auth and IAM changes, secrets, billing | Every time, explicit |
+| L4 | Release: production deploy and release tags | L3 approval plus a green release gate |
+
+Only an explicit "yes / go / ok / approved / proceed" opens a gate. Silence or "looks good" does not. Each capability's minimum level is recorded in `registry/capabilities-meta.json`.
+
+## Token efficiency
+
+- Read the smallest amount that answers the task (`minimal-context`).
+- Map an existing project once, save the profile, and reuse it (`project-discovery`).
+- Use the cheapest model that can do the job: haiku for search and summaries, sonnet for scoped coding, opus for root-cause and security work. `reliable-routing` makes that choice.
+- Split a large change only when the parts are independent (`parallel-code-work`). Coordination costs tokens too.
+
+## Engineering governance (status: Proposed)
+
+`engineering-governance/` holds engineering rules. Every rule is **Proposed** until the owner approves it, and none has been checked against real repositories yet.
+
+| File | What it defines |
+|---|---|
+| `rule-tiers.md` | Three tiers: **Mandatory** (violation fails and blocks), **Recommended** (warning only), **Context-dependent** (justify, never enforce). Rule IDs look like `ANG-001`, `SEC-002`. Areas: GEN, ANG, RCT, NOD, NET, PY, DB, API, SEC, TST, GIT, DOP |
+| `prohibited-practices.md` | Forbidden practices, each with a reason, an alternative and an enforcement method |
+| `project-audit-template.md` | Template for auditing one repository: what was verified and what was assumed |
+| `compliance-report-template.md` | Template for one compliance review |
+
+Framework standards (Angular, React, Node/NestJS, .NET, Python, databases, API) are not written yet. The plan is to audit one repository per framework first, then write each standard from what the audit finds.
+
+`company/engineering-standards.md` covers gates, commits and reports. It is separate from the governance folder.
+
+## Decisions and memory
+
+- `decisions/` holds 7 ADRs, numbered ADR-0001 to ADR-0007, plus `ADR-template.md`. Read the ADRs that touch the task before proposing a design (level L2).
+- `memory/MEMORY.md` is the index. The other files hold standing rules (`feedback_*.md`), lessons (`lessons.md`), recurring problems (`recurring-issues.md`) and project notes. Memory files contain no personal details: put your own facts in your own memory, not in this shared brain.
+
+## Keeping it current
+
+- New skill, MCP, plugin or mod installed: run `node registry/scan.js` to regenerate `registry/capabilities.md`.
+- Change a capability's risk level or role limits: edit `registry/capabilities-meta.json`, then re-run the scan.
+- `registry/capabilities.md` is generated from your own installed tools. Do not commit its output.
+- A decision approved by the owner: new file in `decisions/` from `ADR-template.md`.
+- A correction from the owner: one line in `memory/lessons.md`.

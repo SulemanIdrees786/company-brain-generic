@@ -1,0 +1,81 @@
+{
+  "enabledPlugins": {
+    "context7@anthropic-plugin-directory": true,
+    "code-simplifier@anthropic-plugin-directory": true,
+    "code-review@anthropic-plugin-directory": true,
+    "serena@anthropic-plugin-directory": true,
+    "superpowers@anthropic-plugin-directory": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "caveman@anthropic-plugin-directory": true,
+    "impeccable@impeccable": true,
+    "claude-code-setup@anthropic-plugin-directory": true,
+    "claude-mem@thedotmack": true,
+    "task-observer@one-skill-to-rule-them-all": true,
+    "compound-engineering@compound-engineering-plugin": true,
+    "mattpocock-skills@mattpocock": true,
+    "ecc@ecc": true
+  },
+  "extraKnownMarketplaces": {
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
+      }
+    },
+    "one-skill-to-rule-them-all": {
+      "source": {
+        "source": "github",
+        "repo": "rebelytics/one-skill-to-rule-them-all"
+      }
+    },
+    "compound-engineering-plugin": {
+      "source": {
+        "source": "github",
+        "repo": "EveryInc/compound-engineering-plugin"
+      }
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
+    },
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/everything-claude-code"
+      }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "multica-ai/andrej-karpathy-skills"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "addy-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "theme": "dark-ansi",
+  "model": "haiku"
+}

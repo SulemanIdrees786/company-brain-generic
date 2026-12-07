@@ -1,0 +1,34 @@
+{
+  "_help": "Overrides per capability, keyed by name as shown in capabilities.md. level: L0-L3 (permission-policy.md). roles: which roles may use it. Unlisted names get the default for their type.",
+  "defaults": {
+    "prompt": { "level": "L0", "roles": "all" },
+    "skill": { "level": "L1", "roles": "all" },
+    "plugin": { "level": "L1", "roles": "all" },
+    "mcp": { "level": "L2", "roles": "all" },
+    "mod": { "level": "L0", "roles": "all" },
+    "agent": { "level": "L1", "roles": "orchestrator" },
+    "connector": { "level": "L3", "roles": "orchestrator" }
+  },
+  "overrides": {
+    "context7": { "level": "L0", "roles": "researcher, coder, architect" },
+    "perplexity": { "level": "L0", "roles": "researcher, architect" },
+    "firecrawl": { "level": "L0", "roles": "researcher" },
+    "integrated-browser-mcp": { "level": "L2", "roles": "qa, coder" },
+    "browsermcp": { "level": "L2", "roles": "qa, coder" },
+    "chrome-devtools": { "level": "L2", "roles": "qa, coder" },
+    "playwright": { "level": "L2", "roles": "qa, coder" },
+    "dev-ship": { "level": "L3", "roles": "devops" },
+    "dev-git-workflow": { "level": "L2", "roles": "coder, devops" },
+    "claude.ai Gmail": { "level": "L3", "roles": "orchestrator" },
+    "claude.ai odoo": { "level": "L3", "roles": "orchestrator" }
+  },
+  "connectors": {
+    "_help": "claude.ai connectors are not visible on disk; list them here by hand.",
+    "claude.ai Gmail": "Email",
+    "claude.ai Google Drive": "Files",
+    "claude.ai Figma": "Design files",
+    "claude.ai Canva": "Design",
+    "claude.ai odoo": "Odoo ERP",
+    "claude.ai Claude Docs": "Shared documents"
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "company-gate", "version": "0.1.0", "description": "Asks the owner before any L3 action (push, merge, deploy, migration, destructive delete, external writes), per company-brain permission-policy.md." }
