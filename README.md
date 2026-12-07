@@ -9,8 +9,8 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 | Area | Count | Where |
 |---|---|---|
 | Agents (company roles and scouts) | 34 | `library/agents/co-*.md` |
-| Skills (Claude Code) | 53 | `library/skills/` |
-| Prompts (P1–P17, S1) | 18 | `library/prompts/` |
+| Skills (Claude Code) | 51 | `library/skills/` |
+| Prompts (P1–P17, S1) | 17 | `library/prompts/` |
 | MCP servers | 5 | `registry/tooling.json` |
 | Plugins | 14 | `registry/tooling.json` |
 | VS Code extensions | 4 | `registry/tooling.json` |
@@ -92,7 +92,7 @@ The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compl
 
 ## Skills (Claude Code)
 
-53 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
+51 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
 
 | Group | Skills | Purpose |
 |---|---|---|
@@ -102,8 +102,8 @@ The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compl
 | Planning and quality | `plan-before-coding`, `requirements-grilling`, `senior-engineer`, `optimize-simplify`, `pre-pr-review`, `reliable-routing`, `tdd-workflow`, `systematic-debugging` | Plan before coding; questions before a vague build; full lifecycle for big features; simplify slow code; review before PR; cheapest reliable model; failing test first; root cause before a fix |
 | Autonomy and checks | `iterate-until-green`, `installed-api-check`, `workspace-fleet`, `design-reference-scan` | Bounded fix loop; verify a call against the installed version; parallel git worktrees reviewed before merge; patterns from references without copied branding |
 | Backend developer | `api-design-review`, `schema-migration-safety`, `background-jobs-design`, `authz-permission-review`, `backend-test-strategy`, `third-party-integration` | API contracts; safe migrations; jobs and queues; access control; test levels; external services |
-| Role packs | `role-backend-developer`, `role-frontend-developer`, `role-qa-engineer`, `role-devops-engineer`, `role-business-analyst`, `role-product-manager`, `role-solution-architect`, `role-forward-deployed-engineer` | Per role: which skills to use, in order, and the checks for that role |
-| Roles and lifecycle | `new-project-kickoff`, `legacy-requirements-recovery`, `sdlc-stage-check`, `devops-release-check`, `forward-deployed-engineer`, `first-principles-challenge`, `codebase-walkthrough` | New product scope; requirements from old code; gate status; pipeline and release review; customer-site work; stress-testing a plan; onboarding a developer |
+| Role packs | `role-backend-developer`, `role-frontend-developer`, `role-qa-engineer`, `role-devops-engineer`, `role-business-analyst`, `role-product-manager`, `role-solution-architect` | Per role: which skills to use, in order, and the checks for that role |
+| Roles and lifecycle | `new-project-kickoff`, `legacy-requirements-recovery`, `sdlc-stage-check`, `devops-release-check`, `first-principles-challenge`, `codebase-walkthrough` | New product scope; requirements from old code; gate status; pipeline and release review; customer-site work; stress-testing a plan; onboarding a developer |
 | Setup and learning | `automation-recommender`, `session-retrospective` | Hooks, skills and agents a project would benefit from; lessons for the owner to approve |
 | Data and code helpers | `recursive-data-traversal`, `bulk-test-data-csv`, `change-doc`, `graphify` | Nested data; large test CSVs; plain-language change documents; knowledge graph of a codebase |
 
@@ -129,7 +129,6 @@ library/skills-claude-ai/ holds 16 more skills for the claude.ai web app. The in
 | P11 Legacy Requirements Recovery | Old system with no current spec | `legacy-requirements-recovery` |
 | P12 New Project Kickoff | Starting a new product | `new-project-kickoff` |
 | P13 DevOps Release Check | Before a release | `devops-release-check` |
-| P14 Forward Deployed Engineering Visit | Customer-site work | `forward-deployed-engineer` |
 | P15 First-Principles Challenge | Stress-testing a plan | `first-principles-challenge` |
 | P16 Codebase Walkthrough | Onboarding a developer | `codebase-walkthrough` |
 | P17 SDLC Stage Check | Lifecycle status | `sdlc-stage-check` |

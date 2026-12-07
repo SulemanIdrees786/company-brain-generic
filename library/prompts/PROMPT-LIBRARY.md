@@ -210,13 +210,6 @@ Review the release path for <project or repo>. Check the build (pinned, reproduc
 
 Skill: `devops-release-check`
 
-## P14 — Forward Deployed Engineering Visit
-```
-I am visiting <customer or site> to connect our product to their workflow. Prepare: goals, people, systems and data access needed, risks, and who approves changes. During the visit, record each workflow step, workaround and wait time. After it, write a field note: done, learned, blocked, decisions needed, and product requests with evidence (who, how often, cost). No customer data or secrets in the notes.
-```
-
-Skill: `forward-deployed-engineer`
-
 ## P15 — First-Principles Challenge
 ```
 Challenge this plan from first principles: <plan or decision>. State the claim in one sentence. List its assumptions and mark each Verified or Assumed. For each assumption, name what would prove it false and the cheapest check. Map first-, second- and third-order effects. List alternatives, including doing nothing. Give a verdict: keep, change, or test first, with the test and its pass condition. No flattery.
