@@ -1,0 +1,7 @@
+# Local, per-machine files: never publish
+.claude/
+*.local.json
+.env
+.env.*
+node_modules/
+*.log
