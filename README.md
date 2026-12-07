@@ -35,6 +35,7 @@ Other tools:
 - **Antigravity** reads `AGENTS.md` and `.agents/rules/*.md`. `node install-to-claude.js --antigravity` copies the skills to `~/.gemini/config/skills/`. Copy `adapters/antigravity/rules/company-brain.md` into your workspace `.agents/rules/`. To build one workflow per skill, run `node adapters/antigravity/build-workflows.js` (the workflow folder name is not confirmed in the official docs).
 
 What it does **not** install. Copy these by hand:
+- `library/skills-claude-ai/`: 16 generic skills for the claude.ai web app (document workflow, coding helpers, daily brief). The installer does not copy them; copy a skill by hand into the claude.ai skills area if you want it.
 - `library/config/CLAUDE.md` and `settings.json`: your global Claude settings. Copying them would overwrite your own.
 - MCP servers and plugins: see "Tools and integrations" below for the install commands.
 
