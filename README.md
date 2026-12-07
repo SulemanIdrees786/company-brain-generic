@@ -11,12 +11,12 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 | Agents (company roles and scouts) | 29 | `library/agents/co-*.md` |
 | Skills (Claude Code) | 32 | `library/skills/` |
 | Prompts (P1–P10, S1) | 11 | `library/prompts/` |
-| MCP servers | 6 | `library/INVENTORY.md` |
-| Plugins | 14 | `library/INVENTORY.md` |
-| VS Code extensions | 32 | `library/INVENTORY.md` |
+| MCP servers | 5 | `registry/tooling.json` |
+| Plugins | 14 | `registry/tooling.json` |
+| VS Code extensions | 4 | `registry/tooling.json` |
 | Mods (hooks) | 4 | `library/mods/` |
 | Architecture decisions (ADRs) | 7 | `decisions/` |
-| Memory files | 12 | `memory/` |
+| Memory files | 14 | `memory/` (includes the index, `MEMORY.md`) |
 
 ## Install on a new machine
 
@@ -134,13 +134,9 @@ Codex tiers come from the official Codex models page (snapshot, December 2026). 
 
 ## Tools and integrations
 
-Full list with commands: `library/INVENTORY.md` (secrets are redacted there).
+External tools that work well with this brain, with install commands, status (recommended, optional, skip) and overlaps with the brain's own skills: `registry/tooling.md` (data in `registry/tooling.json`). Nothing is installed automatically.
 
-**MCP servers (6):** `integrated-browser-mcp`, `browsermcp`, `chrome-devtools`, `playwright`, `perplexity`, `firecrawl`. Add each with `claude mcp add <name> -s user -- <command>`, then set the API key yourself (`perplexity` and `firecrawl` need one).
-
-**Plugins (14):** `context7`, `code-simplifier`, `code-review`, `serena`, `superpowers`, `frontend-design`, `caveman`, `impeccable`, `claude-code-setup`, `claude-mem`, `compound-engineering`, `task-observer`, `mattpocock-skills`, `ecc`. Install with `/plugin install <plugin>@<marketplace>`. The marketplace names are listed in `INVENTORY.md`.
-
-**VS Code extensions (32):** listed by name in `INVENTORY.md`. They are not installed by the script.
+Check what is installed on your machine with `node registry/tooling-check.js`. It prints names only and installs nothing.
 
 **Mods (4):**
 - `company-gate`: a hook that asks for approval before any L3 action (push, merge, deploy, migration, destructive delete, external writes). Register it from `hooks/hooks.json`.
