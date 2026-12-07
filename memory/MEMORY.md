@@ -12,5 +12,6 @@ Read this first. Any AI tool (Claude Code, Codex, Antigravity or another) should
 - [Enforced gates](feedback_enforced_gates.md) — stage gates: requirements → plan → implement → verify; stop and wait for explicit approval at each
 - [Agent monitor mod](project_agent_monitor_mod.md) — live agent pane mod; load it from the mods folder or with --plugin-dir; no fabricated metrics
 - [AI company system](project_company_brain.md) — the brain repo, co-* agents, company skills, company-gate L3 mod
+- [AI-DLC](reference_ai_dlc.md) — AI-Driven Development Life Cycle: Inception, Construction, Operations; mob elaboration; units of work; greenfield vs brownfield
 - [Lessons](lessons.md) — one line per lesson: date, what happened, what to do instead
 - [Recurring issues](recurring-issues.md) — problems that keep coming back, with the known fix
