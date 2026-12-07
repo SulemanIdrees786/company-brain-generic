@@ -31,8 +31,8 @@ What the installer does:
 3. Copies `library/skills/`, `library/agents/`, `library/mods/` and the prompt library (`PROMPT-LIBRARY.md`, `PROMPTS.md`) into `~/.claude/`.
 
 Other tools:
-- **Codex** reads `AGENTS.md` at the repository root automatically.
-- **Antigravity** reads `AGENTS.md` and `.agents/rules/*.md`. Copy `adapters/antigravity/rules/company-brain.md` into your workspace `.agents/rules/`. To build one workflow per skill, run `node adapters/antigravity/build-workflows.js` (the workflow folder name is not confirmed in the official docs).
+- **Codex** reads `AGENTS.md` at the repository root automatically. `node install-to-claude.js --codex` also copies the skills to `~/.codex/skills/`.
+- **Antigravity** reads `AGENTS.md` and `.agents/rules/*.md`. `node install-to-claude.js --antigravity` copies the skills to `~/.gemini/config/skills/`. Copy `adapters/antigravity/rules/company-brain.md` into your workspace `.agents/rules/`. To build one workflow per skill, run `node adapters/antigravity/build-workflows.js` (the workflow folder name is not confirmed in the official docs).
 
 What it does **not** install. Copy these by hand:
 - `library/config/CLAUDE.md` and `settings.json`: your global Claude settings. Copying them would overwrite your own.
@@ -128,7 +128,7 @@ Agents and skills say `cheap`, `standard` or `strong`, never a model name. `regi
 - `node registry/resolve-models.js check`: ask each provider whether the configured model IDs still exist. It needs the API key in an environment variable (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`); the key is never stored.
 - When a model is renamed or retired: edit `registry/models.json`, run `check`, then run the installer again. No agent or skill needs editing.
 
-Codex and Antigravity model names are not filled in yet (`null` means the tool's default model is used).
+Codex tiers come from the official Codex models page (snapshot, December 2026). Antigravity names are not filled in yet, because its official model page has conflicting snapshots; `null` means the tool's default model is used. Claude agents are installed with the tier's model. Model ID checks run only when `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` is set. Agents are not installed for Codex or Antigravity, because their agent format is not documented here.
 
 ## Tools and integrations
 

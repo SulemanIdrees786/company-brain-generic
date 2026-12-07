@@ -35,7 +35,7 @@ async function checkTool(name, t) {
   if (!t.check) return `${name}: no check endpoint defined`;
   const key = process.env[t.check.env];
   if (!key) return `${name}: skipped (set ${t.check.env} to check)`;
-  const res = await fetch(t.check.url, { headers: headersFor(t.check, key) });
+  const res = await fetch(t.check.url, { headers: headersFor(t.check, key), signal: AbortSignal.timeout(15000) });
   if (!res.ok) return `${name}: provider answered HTTP ${res.status}; nothing changed`;
   const body = await res.json();
   const live = new Set((body[t.check.list] || []).map(m => m.id || m.name));

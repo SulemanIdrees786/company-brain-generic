@@ -3,21 +3,55 @@
   "note": "Agents and skills name a tier (cheap, standard, strong). This file maps each tier to the model a tool offers. A null tier means the tool's default model is used until the name is verified.",
   "tools": {
     "claude": {
-      "tiers": { "cheap": "haiku", "standard": "sonnet", "strong": "opus" },
-      "ids": { "cheap": "claude-haiku-5-5", "standard": "claude-sonnet-5-5", "strong": "claude-opus-5-5" },
-      "check": { "env": "ANTHROPIC_API_KEY", "url": "https://api.anthropic.com/v1/models", "auth": "anthropic", "list": "data" }
+      "tiers": {
+        "cheap": "haiku",
+        "standard": "sonnet",
+        "strong": "opus"
+      },
+      "ids": {
+        "cheap": "claude-haiku-5-5",
+        "standard": "claude-sonnet-5-5",
+        "strong": "claude-opus-5-5"
+      },
+      "check": {
+        "env": "ANTHROPIC_API_KEY",
+        "url": "https://api.anthropic.com/v1/models",
+        "auth": "anthropic",
+        "list": "data"
+      }
     },
     "codex": {
-      "tiers": { "cheap": null, "standard": null, "strong": null },
-      "ids": { "cheap": null, "standard": null, "strong": null },
-      "check": { "env": "OPENAI_API_KEY", "url": "https://api.openai.com/v1/models", "auth": "bearer", "list": "data" },
-      "note": "Not verified yet. Fill in the model names from the Codex docs, then run the check."
+      "tiers": {
+        "cheap": "gpt-5.4-mini",
+        "standard": "gpt-5.5",
+        "strong": "gpt-5.5"
+      },
+      "ids": {
+        "cheap": "gpt-5.4-mini",
+        "standard": "gpt-5.5",
+        "strong": "gpt-5.5"
+      },
+      "check": {
+        "env": "OPENAI_API_KEY",
+        "url": "https://api.openai.com/v1/models",
+        "auth": "bearer",
+        "list": "data"
+      },
+      "note": "From the official Codex models page (snapshot 2026-12). gpt-5.4-mini is the fast subagent model; gpt-5.5 is the recommended model, and no larger model is listed, so standard and strong share it. Re-check on each update. gpt-5.2 and gpt-5.3-codex are deprecated for ChatGPT login."
     },
     "antigravity": {
-      "tiers": { "cheap": null, "standard": null, "strong": null },
-      "ids": { "cheap": null, "standard": null, "strong": null },
+      "tiers": {
+        "cheap": null,
+        "standard": null,
+        "strong": null
+      },
+      "ids": {
+        "cheap": null,
+        "standard": null,
+        "strong": null
+      },
       "check": null,
-      "note": "Not verified yet. Fill in the model names from the Antigravity docs. No check endpoint is defined."
+      "note": "Not filled in. The official model page has conflicting snapshots (Gemini 3.x and Gemini 4 lists, with dates that conflict). Fill in the names from https://antigravity.google/docs/models once the list is confirmed."
     }
   }
 }

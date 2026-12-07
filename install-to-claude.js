@@ -9,7 +9,9 @@
  * (copy those by hand if you want them).
  * Existing files with the same name in ~/.claude/ are overwritten.
  *
- * Usage: node install-to-claude.js [path-to-brain]
+ * Usage: node install-to-claude.js [path-to-brain] [--codex] [--antigravity]
+ *   --codex        also installs the skills to ~/.codex/skills (documented user-level path)
+ *   --antigravity  also installs the skills to ~/.gemini/config/skills (documented global path)
  */
 const fs = require('fs');
 const path = require('path');
@@ -17,7 +19,10 @@ const os = require('os');
 
 const SRC = __dirname;
 const CLAUDE = path.join(os.homedir(), '.claude');
-const BRAIN_DIR = path.resolve(process.argv[2] || path.join(os.homedir(), 'company-brain'));
+const ARGS = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const WANT_CODEX = process.argv.includes('--codex');
+const WANT_ANTIGRAVITY = process.argv.includes('--antigravity');
+const BRAIN_DIR = path.resolve(ARGS[0] || path.join(os.homedir(), 'company-brain'));
 const BRAIN_POSIX = BRAIN_DIR.split(path.sep).join('/');
 const PLACEHOLDER = '{{BRAIN}}';
 const TEXT_EXT = new Set(['.md', '.json', '.js', '.mjs', '.py', '.sh', '.txt', '.yml', '.yaml', '.toml', '.csv', '.html', '.ts']);
@@ -99,4 +104,25 @@ for (const f of fs.readdirSync(promptsSrc).filter(x => x.endsWith('.md'))) {
 console.log('\n=== Company Brain installed ===');
 console.log(`Brain: ${BRAIN_DIR}`);
 console.log('Not installed (copy by hand if wanted): library/config (global CLAUDE.md, settings.json), library/skills-claude-ai.');
+// 4. Optional: Codex and Antigravity read the same skill folders (SKILL.md + references).
+const skillTargets = [];
+if (WANT_CODEX) skillTargets.push(path.join(os.homedir(), '.codex', 'skills'));
+if (WANT_ANTIGRAVITY) skillTargets.push(path.join(os.homedir(), '.gemini', 'config', 'skills'));
+for (const root of skillTargets) {
+  for (const s2 of fs.readdirSync(skillsSrc, { withFileTypes: true }).filter(d => d.isDirectory())) {
+    copyDir(path.join(skillsSrc, s2.name), path.join(root, s2.name));
+  }
+  console.log(`[SKILL] Installed ${skills} skills -> ${root}`);
+}
+
+// 5. Model check: only when a provider key is set. Never fails the install.
+const { spawnSync } = require('child_process');
+const hasKey = ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY'].some(k => process.env[k]);
+if (hasKey) {
+  console.log('[MODEL] Checking configured model IDs against the providers:');
+  spawnSync(process.execPath, [path.join(BRAIN_DIR, 'registry', 'resolve-models.js'), 'check'], { stdio: 'inherit', timeout: 60000 });
+} else {
+  console.log('[MODEL] Model ID check skipped (set ANTHROPIC_API_KEY or OPENAI_API_KEY to run it).');
+}
+
 console.log('Next: node registry/scan.js  (refreshes registry/capabilities.md)');
