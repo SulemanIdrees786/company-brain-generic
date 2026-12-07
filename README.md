@@ -36,7 +36,6 @@ Other tools:
 
 What it does **not** install. Copy these by hand:
 - `library/config/CLAUDE.md` and `settings.json`: your global Claude settings. Copying them would overwrite your own.
-- `library/skills-claude-ai/`: skills for the claude.ai web app, not Claude Code.
 - MCP servers and plugins: see "Tools and integrations" below for the install commands.
 
 Files with the same name in `~/.claude/` are overwritten. Nothing is deleted.

@@ -99,14 +99,3 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | company-gate | Asks the owner before any L3 action (push, merge, deploy, migration, destructive delete, external writes), per company-brain permission-policy.md. | L0 | all | library/mods/company-gate |
 | esg-guard | Warns, never blocks, when an Edit or Write adds a pattern the engineering-governance registry marks as auto-checkable. | L0 | all | library/mods/esg-guard |
 | retry-guard | Warns, never blocks, when the same shell command fails three times without succeeding, so a retry loop stops and reports. | L0 | all | library/mods/retry-guard |
-
-## Connectors (6)
-
-| Name | Purpose | Level | Roles | Source |
-|---|---|---|---|---|
-| claude.ai Canva | Design | L3 | orchestrator | capabilities-meta.json |
-| claude.ai Claude Docs | Shared documents | L3 | orchestrator | capabilities-meta.json |
-| claude.ai Figma | Design files | L3 | orchestrator | capabilities-meta.json |
-| claude.ai Gmail | Email | L3 | orchestrator | capabilities-meta.json |
-| claude.ai Google Drive | Files | L3 | orchestrator | capabilities-meta.json |
-| claude.ai odoo | Odoo ERP | L3 | orchestrator | capabilities-meta.json |
