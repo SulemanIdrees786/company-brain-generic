@@ -1,6 +1,6 @@
 # Principles
 
-Apply to every model and every role. Source: `~/.claude/CLAUDE.md` "Working rules" and Claude memory.
+Apply to every model and every role. Tool-neutral: the same rules hold in Claude Code, Codex and Antigravity.
 
 1. **Think before coding.** Understand the problem, read the relevant code, state the approach before editing.
 2. **Simplicity first.** Simplest solution that works. No abstractions, options or features nobody asked for.
@@ -14,3 +14,11 @@ Apply to every model and every role. Source: `~/.claude/CLAUDE.md` "Working rule
 10. **Follow existing patterns.** Before an unusual fix, search the codebase for precedent and cite it. If none exists, say it is a new pattern.
 11. **Disagree openly.** When requirements conflict or are unclear, do not decide silently. Present the conflict and options (A/B/C) to the owner.
 12. **Never invent numbers.** Tokens, cost, time saved and confidence come from real measurements or are labelled "Estimated".
+13. **See the whole system before changing a part.** Know the callers, data flow, config, tests and shared types of anything you touch. See `project-visibility.md`.
+14. **Check impact before editing.** List what else could break (blast radius) and say so before the change.
+15. **Trust order for facts.** Running code and real logs beat docs; docs beat memory. When sources disagree, say so and show both.
+16. **Read only what the task needs.** Search first, then open the files that matter. Do not load a whole repo to answer a narrow question.
+17. **State assumptions and confidence.** Label anything not verified as an assumption.
+18. **Prefer reversible steps.** Irreversible steps are L3 and need explicit approval (`permission-policy.md`).
+19. **Report failures in the same message.** A failed or skipped step is reported with the result, never left out.
+20. **Keep the record in sync.** When a decision changes, update the ADR, docs or memory that recorded it. See `model-guidance.md` for which tier to use for which work.
