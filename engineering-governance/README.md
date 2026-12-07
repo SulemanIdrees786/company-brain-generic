@@ -37,5 +37,5 @@ Framework standards (Angular, React, Node/NestJS, .NET, Python, databases, API) 
 ## Agents and skill
 
 - Skill: `company-engineering-governance` (`~/.claude/skills/`)
-- Agents: `co-standards-orchestrator`, `co-repo-auditor`, `co-compliance`, `co-rule-author` (standard tier), `co-version-scout` (cheap tier) (`~/.claude/agents/`)
+- Agents (`library/agents/`): `co-standards-orchestrator`, `co-repo-auditor`, `co-compliance`, `co-rule-author` (standard tier), `co-version-scout` (cheap tier)
 - Mod: `esg-guard` (`library/mods/esg-guard`), warn-only hook for Edit and Write

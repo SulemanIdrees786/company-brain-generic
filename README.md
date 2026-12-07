@@ -8,7 +8,7 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 
 | Area | Count | Where |
 |---|---|---|
-| Agents (company roles and scouts) | 24 | `library/agents/co-*.md` |
+| Agents (company roles and scouts) | 27 | `library/agents/co-*.md` |
 | Skills (Claude Code) | 23 | `library/skills/` |
 | Prompts (P1–P10, S1) | 11 | `library/prompts/` |
 | MCP servers | 6 | `library/INVENTORY.md` |
@@ -76,7 +76,7 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 
 ## Agents (company roles)
 
-24 agents are in `library/agents/`. Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
+27 agents are in `library/agents/`. Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
 
 | Group | Agents |
 |---|---|
@@ -86,7 +86,7 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 | Quality and review | `co-test-writer`, `co-reviewer` (code review before merge), `co-failure-analyst` (test failures and bugs), `co-security` (auth, input, secrets) |
 | Delivery and coordination | `co-devops` (pipelines, release), `co-researcher` (lookups), `co-context-scout` (read-only area mapping), `co-meeting-chair` (turns disagreements into options), `co-writer` (docs and commit messages) |
 
-**Referenced but missing from this library:** `co-compliance`, `co-repo-auditor` and `co-standards-orchestrator` are named in `engineering-governance/README.md` and `registry/capabilities.md`. They are not in the repo yet. Add them to `library/agents/` before relying on the governance workflow.
+The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compliance`) and the rule-authoring and version agents are described in `engineering-governance/README.md`.
 
 ## Skills (Claude Code)
 

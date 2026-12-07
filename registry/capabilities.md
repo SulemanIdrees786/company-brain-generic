@@ -48,7 +48,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | senior-engineer | Full lifecycle senior software engineer skill. Triggers on any request to implement a new feature, requirement, or functionality in an existing production codeb | L1 | all | library/skills/senior-engineer |
 | srs-docs-pack | Use when the user gives an SRS, scope list, BRD or ERD for a new project and wants the full team documentation pack before coding - vision, stack, architecture, | L1 | all | library/skills/srs-docs-pack |
 
-## Agents (24)
+## Agents (27)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-architect | Architect / Tech Lead. Designs the system, picks technology, splits work into modules and tasks. Use after requirements are clear. | L1 | orchestrator | library/agents/co-architect.md |
 | co-ba | Business Analyst / SRS Analyst. Reads an SRS or request, extracts requirements, finds gaps and contradictions. Use before any design work. | L1 | orchestrator | library/agents/co-ba.md |
 | co-coder | Coder (frontend / backend / full-stack). Implements an approved plan exactly. Use only after the owner approved the plan (L2). | L1 | orchestrator | library/agents/co-coder.md |
+| co-compliance | Compliance Reviewer. Checks a diff against company engineering standards (rule tiers, prohibited practices, naming, architecture) and writes the compliance repo | L1 | orchestrator | library/agents/co-compliance.md |
 | co-context-scout | Context scout. Read-only. Maps one area of a project (the paths you are given) and returns a short structured brief with file:line evidence. Use in parallel wit | L1 | orchestrator | library/agents/co-context-scout.md |
 | co-creative-director | Creative Director / Art Director. Sets the visual direction, product personality and premium look, proposes 2-3 genuinely different concepts, and has final desi | L1 | orchestrator | library/agents/co-creative-director.md |
 | co-design-critic | Design Critic / Visual QA. Critically reviews concepts, previews and built screens for weak layout, poor hierarchy, inconsistency and generic AI-looking design, | L1 | orchestrator | library/agents/co-design-critic.md |
@@ -67,10 +68,12 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-meeting-chair | Meeting Chair. Takes conflicting opinions from roles and turns them into options for the owner. Use only when roles disagree. | L1 | orchestrator | library/agents/co-meeting-chair.md |
 | co-motion | Interaction and Motion Designer. Specifies transitions, micro-interactions, hover and focus feedback, loading and skeleton states, and animation timing. Use in | L1 | orchestrator | library/agents/co-motion.md |
 | co-pm | Product Manager. Decides what to build and why, sets priority and scope for a request or SRS. Use before design. | L1 | orchestrator | library/agents/co-pm.md |
+| co-repo-auditor | Repository Auditor. Analyses an existing repository's structure, stack, versions and patterns, and records verified findings separately from assumptions, using | L1 | orchestrator | library/agents/co-repo-auditor.md |
 | co-researcher | Researcher. Finds files, symbols, docs and web facts. Use for any lookup before deeper work. | L1 | orchestrator | library/agents/co-researcher.md |
 | co-reviewer | Code Reviewer. Reviews a diff before merge for correctness, simplicity and consistency with the codebase. Use after implementation. | L1 | orchestrator | library/agents/co-reviewer.md |
 | co-rule-author | Rule Author. Drafts new engineering rules in the engineering-governance rule format and checks that each has its required fields and a reason. Never sets a rule | L1 | orchestrator | library/agents/co-rule-author.md |
 | co-security | Security / AppSec reviewer. Checks auth, input handling, secrets, data exposure and dependencies. Use on designs and diffs that touch security-relevant code. | L1 | orchestrator | library/agents/co-security.md |
+| co-standards-orchestrator | Engineering Standards Orchestrator. Selects which company engineering standards apply to a task or project, routes to the auditor or compliance agent, and flags | L1 | orchestrator | library/agents/co-standards-orchestrator.md |
 | co-test-writer | QA Test Writer. Writes tests for an approved plan or change, following the repo's existing test style. | L1 | orchestrator | library/agents/co-test-writer.md |
 | co-ui-designer | UI / Visual Designer. Turns screens and states from the UX output into high-fidelity screen specs - layout, typography, colour, spacing, cards, tables, dashboar | L1 | orchestrator | library/agents/co-ui-designer.md |
 | co-ux | UX Designer. Turns requirements into user journeys, a screen list and UI states (empty, loading, error, permission denied), and finds UX gaps in requirements. U | L1 | orchestrator | library/agents/co-ux.md |
