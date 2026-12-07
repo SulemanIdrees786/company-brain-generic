@@ -182,7 +182,7 @@ Framework standards (Angular, React, Node/NestJS, .NET, Python, databases, API) 
 
 ## Decisions and memory
 
-- `decisions/` holds 7 ADRs, numbered ADR-0001 to ADR-0007, plus `ADR-template.md`. Read the ADRs that touch the task before proposing a design (level L2).
+- `decisions/` holds 7 ADRs, numbered ADR-0007 to ADR-0013, plus `ADR-template.md` and an index in `decisions/README.md`. Read the ADRs that touch the task before proposing a design (level L2).
 - `memory/MEMORY.md` is the index. The other files hold standing rules (`feedback_*.md`), lessons (`lessons.md`), recurring problems (`recurring-issues.md`) and project notes. Memory files contain no personal details: put your own facts in your own memory, not in this shared brain.
 
 ## Keeping it current
