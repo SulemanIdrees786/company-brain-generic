@@ -24,6 +24,18 @@ Status: all entries **Proposed**. Each must be checked against the audited repos
 | DB-002 | M | SQL | Queries | Unparameterised dynamic SQL | Injection | Parameterised queries | partial (Semgrep) | Proposed |
 | DB-003 | R | All ORM | Queries | N+1 queries in loops | Slow, many round trips | Eager loading or a batched query | manual | Proposed |
 | API-001 | R | API | Responses | Inconsistent response or error shape across endpoints | Hard for clients | One shared response/error contract per project | manual | Proposed |
+| TST-001 | R | All | Tests | Committing focused or skipped tests (`.only`, `.skip`, `xit`, `fit`) | Hides failing coverage; broken code can merge | Fix or remove the test; state the reason in the commit message | auto (`jest/no-focused-tests`, `mocha/no-exclusive-tests`) | Proposed |
+| GIT-001 | M | All | Git | Force-pushing to a protected branch | Rewrites shared history and can lose others' work | Push a new commit, or revert | partial (branch protection rules) | Proposed |
+| GIT-002 | M | All | Git | Committing `.env` files, keys or credentials | Secret exposure; stays in history after deletion | Add to `.gitignore`; rotate the secret if it was committed | partial (secret scanner in pre-commit) | Proposed |
+| DOP-001 | R | Docker | Images | `latest` tag on a base image | Builds change without a code change | Pin a version or digest | auto (`hadolint` DL3007) | Proposed |
+| DOP-002 | M | Docker | Runtime | Container runs as root without a reason | Raises the impact of a compromise | Set a non-root `USER` | auto (`hadolint` DL3002) | Proposed |
+| DOP-003 | M | CI | Secrets | Printing secret variables in CI logs | Secret exposure | Use masked secret variables; never echo them | manual | Proposed |
+| NOD-001 | M | Node | Code | `eval` or `new Function` on input that is not a constant | Code injection | Parse data as JSON; use a fixed dispatch table | auto (ESLint `no-eval`, `no-new-func`) | Proposed |
+| NOD-002 | R | Node | Async | Floating promise in a request path | Errors are lost; unhandled rejections can crash the process | `await` the promise or handle its rejection | auto (`typescript-eslint` `no-floating-promises`) | Proposed |
+| NET-001 | R | .NET | Async | Blocking on async code with `.Result` or `.Wait()` | Deadlocks in UI and older ASP.NET contexts | `await` all the way up | auto (`Microsoft.VisualStudio.Threading` VSTHRD002) | Proposed |
+| NET-002 | R | .NET | Async | `async void` outside event handlers | The caller cannot catch the exception | Return `Task` | auto (VSTHRD100) | Proposed |
+| PY-001 | M | Python | Security | `pickle.load` on data from outside the system | Arbitrary code execution | Use JSON or a schema-checked format | auto (`bandit` B301) | Proposed |
+| PY-002 | R | Python | Errors | Bare `except:` | Hides errors, including `KeyboardInterrupt` | Catch a specific exception type | auto (`ruff` E722) | Proposed |
 
 ## Adding a rule
 
