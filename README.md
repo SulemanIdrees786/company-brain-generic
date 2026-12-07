@@ -8,13 +8,13 @@ It is read, not run. An installer can copy the parts that Claude Code needs into
 
 | Area | Count | Where |
 |---|---|---|
-| Agents (company roles and scouts) | 28 | `library/agents/co-*.md` |
-| Skills (Claude Code) | 28 | `library/skills/` |
+| Agents (company roles and scouts) | 29 | `library/agents/co-*.md` |
+| Skills (Claude Code) | 32 | `library/skills/` |
 | Prompts (P1–P10, S1) | 11 | `library/prompts/` |
 | MCP servers | 6 | `library/INVENTORY.md` |
 | Plugins | 14 | `library/INVENTORY.md` |
 | VS Code extensions | 32 | `library/INVENTORY.md` |
-| Mods (hooks) | 2 | `library/mods/` |
+| Mods (hooks) | 4 | `library/mods/` |
 | Architecture decisions (ADRs) | 7 | `decisions/` |
 | Memory files | 12 | `memory/` |
 
@@ -76,7 +76,7 @@ Read the smallest amount that answers the task. Go one level deeper only when th
 
 ## Agents (company roles)
 
-28 agents are in `library/agents/`. `co-docs-lookup` finds current library documentation (cheap tier, read-only). Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
+29 agents are in `library/agents/`. `co-independent-reviewer` reviews code from another tool using the diff alone. `co-docs-lookup` finds current library documentation (cheap tier, read-only). Each one is a subagent that the orchestrator skills (`company`, `company-dlc`, `company-srs`) call by role. `co-context-scout` is a read-only, low-cost scout used for project discovery. `co-rule-author` drafts engineering rules, and `co-version-scout` reports exact versions for audits; both are used by `engineering-governance/`.
 
 | Group | Agents |
 |---|---|
@@ -90,7 +90,7 @@ The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compl
 
 ## Skills (Claude Code)
 
-28 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
+32 skills are in `library/skills/`. Read the `description:` line of each `SKILL.md` to see when it fires.
 
 | Group | Skills | Purpose |
 |---|---|---|
@@ -98,6 +98,7 @@ The governance agents (`co-standards-orchestrator`, `co-repo-auditor`, `co-compl
 | Development flow | `dev-feature`, `dev-fix`, `dev-bug-investigation`, `dev-browser-testing`, `dev-git-workflow`, `dev-ship` | Feature work, bug fixes, root-cause investigation, browser testing, git actions, and shipping a branch with a PR |
 | Context and discovery | `minimal-context`, `project-discovery`, `parallel-code-work` | Read the fewest files needed; map an existing project with parallel read-only scouts; split a large code change across agents with file ownership |
 | Planning and quality | `plan-before-coding`, `requirements-grilling` (questions before a vague build), `senior-engineer`, `optimize-simplify`, `pre-pr-review`, `reliable-routing`, `tdd-workflow` (failing test first), `systematic-debugging` (root cause before a fix) |
+| Autonomy and checks | `iterate-until-green` (fix loop with stop rules), `installed-api-check` (verify a call against the installed version), `workspace-fleet` (parallel git worktrees, reviewed before merge), `design-reference-scan` (patterns from references, no copied branding) |
 | Setup and learning | `automation-recommender` (hooks, skills, agents a project would benefit from), `session-retrospective` (lessons for the owner to approve) | Plan before coding, full lifecycle for big features, simplify slow code, review before PR, choose the cheapest reliable agent or model |
 | Data and code helpers | `recursive-data-traversal`, `bulk-test-data-csv`, `change-doc`, `graphify` | Nested data, large test CSVs, plain-language change documents, knowledge graph of a codebase |
 
@@ -141,8 +142,10 @@ Full list with commands: `library/INVENTORY.md` (secrets are redacted there).
 
 **VS Code extensions (32):** listed by name in `INVENTORY.md`. They are not installed by the script.
 
-**Mods (2):**
+**Mods (4):**
 - `company-gate`: a hook that asks for approval before any L3 action (push, merge, deploy, migration, destructive delete, external writes). Register it from `hooks/hooks.json`.
+- `esg-guard`: warns, never blocks, when an Edit or Write adds a pattern the engineering-governance rules mark as auto-checkable.
+- `retry-guard`: warns, never blocks, after the same shell command fails three times without succeeding, so a retry loop stops and reports.
 - `agent-monitor`: a live "Agent Activity Monitor" pane. It tracks agent spawns, tool calls and turn completions, which supports the routing checks in P10. Includes tests in `tests/`.
 
 ## Permissions and approval

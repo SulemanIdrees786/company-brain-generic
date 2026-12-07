@@ -20,7 +20,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | P9 | PR Review | L0 | all | library/prompts/PROMPT-LIBRARY.md |
 | S1 | Senior Engineer, Full Lifecycle | L0 | all | library/prompts/PROMPT-LIBRARY.md |
 
-## Skills (28)
+## Skills (32)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | company-design | Use when any company or company-dlc work creates or visually changes UI - a new screen, page, module, dashboard, landing page or marketing graphic, or "redesign | L1 | all | library/skills/company-design |
 | company-dlc | Use when the user wants a whole project or a multi-part piece of work taken through the full AI-DLC lifecycle by the company roles - a new system from scratch ( | L1 | all | library/skills/company-dlc |
 | company-srs | Use when the user gives an SRS, BRD, PRD, spec or requirements document (file, pasted text or PDF) and wants it analysed, corrected and turned into modules and | L1 | all | library/skills/company-srs |
+| design-reference-scan | Use when the owner shares reference screens, URLs or screenshots for a UI and wants the layout, spacing, typography and navigation patterns turned into a design | L1 | all | library/skills/design-reference-scan |
 | dev-browser-testing | Use when asked to run the frontend/backend and test in the browser - "run frontend", "run <port>", "do frontend testing", "i logged in for you", "check on vscod | L1 | all | library/skills/dev-browser-testing |
 | dev-bug-investigation | Use when the user reports a bug or unexpected behavior (often pasted network payloads, console output, record ids, or Roman Urdu like "save ni hoi", "kyun ni up | L1 | all | library/skills/dev-bug-investigation |
 | dev-feature | Use when the user asks for a new feature or behavior change in a repo and wants it carried through with approval gates - "/dev-feature", "build this feature", " | L1 | all | library/skills/dev-feature |
@@ -38,6 +39,8 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | dev-git-workflow | Use when working with git in the repos (frontend, backend) - stash / unstash, "make a branch from this", commit message for staged changes, "commit each work se | L2 | coder, devops | library/skills/dev-git-workflow |
 | dev-ship | Use when the user wants finished work shipped in a repo in one flow - "make branch from this and push", "commit each work separately and open PR", "/dev-ship", | L3 | devops | library/skills/dev-ship |
 | graphify | Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question shoul | L1 | all | library/skills/graphify |
+| installed-api-check | Use before writing code that calls a library API - confirm the function, option or type exists in the version this project has installed, by reading the project | L1 | all | library/skills/installed-api-check |
+| iterate-until-green | Use when a task has a runnable check (tests, build, lint) and the fix may take several attempts - change, run the check, read the error, repeat until it passes | L1 | all | library/skills/iterate-until-green |
 | minimal-context | Use before reading project files for any task - answering a question or changing code with the fewest tokens. Triggers on "find where", "which file", "how does | L1 | all | library/skills/minimal-context |
 | optimize-simplify | Use when existing code is slow, overly complex, duplicated, or makes excessive/duplicate API or DB calls (N+1, repeated loops, redundant queries, unnecessary re | L1 | all | library/skills/optimize-simplify |
 | parallel-code-work | Use when a code change is large enough to split across agents - several independent modules, with clear file ownership. A lead defines shared interfaces first, | L1 | all | library/skills/parallel-code-work |
@@ -52,8 +55,9 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | srs-docs-pack | Use when the user gives an SRS, scope list, BRD or ERD for a new project and wants the full team documentation pack before coding - vision, stack, architecture, | L1 | all | library/skills/srs-docs-pack |
 | systematic-debugging | Use when a bug, test failure or unexpected behaviour appears and the cause is not yet known - find the root cause with evidence before proposing any fix. Trigge | L1 | all | library/skills/systematic-debugging |
 | tdd-workflow | Use when adding a feature or fixing a bug in code that has a test setup - write a failing test first, then the smallest change that makes it pass. Triggers on " | L1 | all | library/skills/tdd-workflow |
+| workspace-fleet | Use when several independent tasks should run in parallel, each in its own git worktree and branch - plan the workspaces, get the owner's approval, let each tas | L1 | all | library/skills/workspace-fleet |
 
-## Agents (28)
+## Agents (29)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
@@ -70,6 +74,7 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-devops | DevOps / Release. Reads CI/CD and config, prepares release and deployment proposals. Use for pipeline, build and release questions. | L1 | orchestrator | library/agents/co-devops.md |
 | co-docs-lookup | Docs Lookup. Finds the current documentation for a library, framework or API and answers with the exact call and a link to the source. Read-only. Use when a que | L1 | orchestrator | library/agents/co-docs-lookup.md |
 | co-failure-analyst | QA Failure Analyst. Explains why tests fail or a bug happens and proposes the fix. Use when tests fail or a bug is reported. | L1 | orchestrator | library/agents/co-failure-analyst.md |
+| co-independent-reviewer | Independent Reviewer. Reviews code produced by another tool or model, from the diff alone, for bugs, security issues, missing validation and missing error handl | L1 | orchestrator | library/agents/co-independent-reviewer.md |
 | co-mech-coder | Mechanical Coder. Renames, boilerplate, config and copy edits with no design decisions. Use for approved mechanical changes. | L1 | orchestrator | library/agents/co-mech-coder.md |
 | co-meeting-chair | Meeting Chair. Takes conflicting opinions from roles and turns them into options for the owner. Use only when roles disagree. | L1 | orchestrator | library/agents/co-meeting-chair.md |
 | co-motion | Interaction and Motion Designer. Specifies transitions, micro-interactions, hover and focus feedback, loading and skeleton states, and animation timing. Use in | L1 | orchestrator | library/agents/co-motion.md |
@@ -86,13 +91,14 @@ Level = minimum permission level to use it (see `company/permission-policy.md`).
 | co-version-scout | Version Scout. Reads manifests and lock files and reports exact technology versions for the project audit, each with its source file. Read-only. Use before fill | L1 | orchestrator | library/agents/co-version-scout.md |
 | co-writer | Tech Writer / Reporter. Writes docs, summaries, standups, commit messages and problem→solution notes. | L1 | orchestrator | library/agents/co-writer.md |
 
-## Mods (3)
+## Mods (4)
 
 | Name | Purpose | Level | Roles | Source |
 |---|---|---|---|---|
 | agent-monitor | Live Agent Activity Monitor pane: subagents, models, status, tool/MCP calls and exact token usage from the harness | L0 | all | library/mods/agent-monitor |
 | company-gate | Asks the owner before any L3 action (push, merge, deploy, migration, destructive delete, external writes), per company-brain permission-policy.md. | L0 | all | library/mods/company-gate |
 | esg-guard | Warns, never blocks, when an Edit or Write adds a pattern the engineering-governance registry marks as auto-checkable. | L0 | all | library/mods/esg-guard |
+| retry-guard | Warns, never blocks, when the same shell command fails three times without succeeding, so a retry loop stops and reports. | L0 | all | library/mods/retry-guard |
 
 ## Connectors (6)
 
